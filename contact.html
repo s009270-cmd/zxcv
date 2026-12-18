@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — สาคู ไม่ใช่ผลไม้ (Sweet Moment Café) | ชอบก็จัดประหยัดทำไม</title>
+  <meta name="description" content="ติดต่อสอบถามข้อมูล สั่งจองงานคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ โมเดล และเยี่ยมชม Sweet Moment Café (สาคู ไม่ใช่ผลไม้)">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       1. HEADER & NAVIGATION (รูปแบบเดียวกับหน้าแรก)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="สาคู ไม่ใช่ผลไม้ หน้าแรก">
+        <img src="img/logo.png" alt="โลโก้ร้าน สาคู ไม่ใช่ผลไม้">
+        <div class="brand-text">
+          <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+          <span class="brand-tagline">ชอบก็จัดประหยัดทำไม</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-icon-btn" id="headerSearchToggle" aria-label="ค้นหาสินค้า" title="ค้นหาสินค้า">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="cart.html" class="cart-btn" aria-label="ตะกร้าสินค้า" title="ตะกร้าสินค้า">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <div id="authNavSlot">
+          <a href="login.html" class="btn btn-outline btn-sm">Login / Register</a>
+        </div>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="เปิดเมนูนำทาง">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Header Quick Search Dropdown -->
+    <div class="header-search-bar" id="headerSearchBar">
+      <div class="container">
+        <form class="header-search-form" id="headerSearchForm">
+          <input type="text" class="form-control" id="headerSearchInput" placeholder="ค้นหางานคอมมิชชั่น, ปกไลฟ์สตรีม, งานจิบิ, โมเดล..." aria-label="ค้นหาสินค้าด่วน">
+          <button type="submit" class="btn btn-primary">ค้นหา</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         2. HERO SECTION
+         ==================================================================== -->
+    <section class="contact-hero">
+      <div class="container contact-hero-inner">
+        <span class="section-badge">Get in Touch &bull; Sweet Moment Café</span>
+        <h1 class="contact-hero-title">ติดต่อร้านและสอบถามคิวงาน</h1>
+        <p class="contact-hero-subtitle">
+          พูดคุย ปรึกษาบรีฟงานวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ โมเดล หรือแวะทักทายคาเฟ่ของเราได้ทุกช่องทาง — <strong>“ชอบก็จัดประหยัดทำไม”</strong>
+        </p>
+        <nav class="breadcrumb" aria-label="เส้นทางหน้าเว็บ">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Contact</span>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3, 4, 5. CONTACT INFORMATION, CONTACT FORM & BUSINESS HOURS
+         ==================================================================== -->
+    <section class="section contact-main-section">
+      <div class="container">
+        <div class="demo-info-banner" role="note">
+          <strong>หมายเหตุ (Frontend Demo):</strong> ข้อมูลการติดต่อและแบบฟอร์มส่งข้อความในหน้านี้เป็นระบบจำลองเพื่อการศึกษาเท่านั้น ไม่มีการส่งข้อความไปยังร้านค้าจริง
+        </div>
+
+        <div class="contact-workspace-grid">
+          <!-- Left Column: Contact Information + Business Hours -->
+          <div class="contact-sidebar">
+
+            <!-- 3. Contact Information -->
+            <div class="contact-card">
+              <span class="card-mini-badge">Contact Information</span>
+              <h2 class="contact-card-title">Sweet Moment Café</h2>
+              <p class="contact-card-sub">
+                สาขาหลักสตูดิโอและคาเฟ่ในเครือ <strong>“สาคู ไม่ใช่ผลไม้”</strong> (ข้อมูลตัวอย่างสำหรับทดสอบระบบ)
+              </p>
+
+              <ul class="contact-info-list">
+                <li>
+                  <div class="info-icon-circle" aria-hidden="true">📞</div>
+                  <div>
+                    <span class="info-label">เบอร์โทรศัพท์ (ตัวอย่าง)</span>
+                    <strong class="info-value">02-123-4567 / 089-999-8888</strong>
+                  </div>
+                </li>
+
+                <li>
+                  <div class="info-icon-circle" aria-hidden="true">✉️</div>
+                  <div>
+                    <span class="info-label">Email (ตัวอย่าง)</span>
+                    <strong class="info-value">contact@sweetmomentcafe.demo</strong>
+                  </div>
+                </li>
+
+                <li>
+                  <div class="info-icon-circle" aria-hidden="true">📘</div>
+                  <div>
+                    <span class="info-label">Facebook</span>
+                    <strong class="info-value">Sweet Moment Café — สาคู ไม่ใช่ผลไม้</strong>
+                  </div>
+                </li>
+
+                <li>
+                  <div class="info-icon-circle" aria-hidden="true">📸</div>
+                  <div>
+                    <span class="info-label">Instagram</span>
+                    <strong class="info-value">@sweetmomentcafe.art</strong>
+                  </div>
+                </li>
+
+                <li>
+                  <div class="info-icon-circle" aria-hidden="true">💬</div>
+                  <div>
+                    <span class="info-label">LINE Official</span>
+                    <strong class="info-value">@sweetmomentcafe</strong>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 5. Business Hours -->
+            <div class="contact-card hours-card">
+              <span class="card-mini-badge">Business Hours</span>
+              <h3 class="contact-card-title">เวลาเปิดให้บริการ (ตัวอย่าง)</h3>
+              <ul class="hours-list">
+                <li>
+                  <span>วันจันทร์ – วันศุกร์</span>
+                  <strong>10:00 – 20:00 น.</strong>
+                </li>
+                <li>
+                  <span>วันเสาร์ – วันอาทิตย์</span>
+                  <strong>09:30 – 21:00 น.</strong>
+                </li>
+                <li>
+                  <span>วันหยุดนักขัตฤกษ์</span>
+                  <strong>10:00 – 19:00 น.</strong>
+                </li>
+              </ul>
+              <p class="hours-note">
+                * ช่วงเวลาตอบกลับแชทและให้คำปรึกษาคิวงานออนไลน์เปิดให้บริการทุกวัน
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Right Column: 4. Contact Form -->
+          <div class="contact-form-column">
+            <div class="contact-card">
+              <span class="card-mini-badge">Send Us a Message</span>
+              <h2 class="contact-card-title">แบบฟอร์มติดต่อร้าน (Contact Form)</h2>
+              <p class="contact-card-sub">
+                กรอกรายละเอียดด้านล่างเพื่อจำลองการส่งข้อความสอบถามหรือแจ้งบรีฟงานเบื้องต้น (ระบบจะบันทึกข้อความจำลองไว้ในเบราว์เซอร์ของคุณ)
+              </p>
+
+              <!-- Simulated Success / Error Alert -->
+              <div class="contact-alert hidden" id="contactAlertBox" role="alert"></div>
+
+              <form id="contactForm" class="contact-form" novalidate>
+                <div class="form-row-2">
+                  <!-- ชื่อผู้ติดต่อ -->
+                  <div class="form-group">
+                    <label for="contactName" class="form-label">ชื่อผู้ติดต่อ <span class="req">*</span></label>
+                    <input
+                      type="text"
+                      id="contactName"
+                      name="name"
+                      class="form-control"
+                      placeholder="เช่น นางสาวสาคู หวานละมุน"
+                      required
+                    >
+                    <span class="field-error" id="errContactName"></span>
+                  </div>
+
+                  <!-- Email -->
+                  <div class="form-group">
+                    <label for="contactEmail" class="form-label">Email <span class="req">*</span></label>
+                    <input
+                      type="email"
+                      id="contactEmail"
+                      name="email"
+                      class="form-control"
+                      placeholder="เช่น hello@example.com"
+                      required
+                    >
+                    <span class="field-error" id="errContactEmail"></span>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <!-- เบอร์โทรศัพท์ -->
+                  <div class="form-group">
+                    <label for="contactPhone" class="form-label">เบอร์โทรศัพท์ <span class="req">*</span></label>
+                    <input
+                      type="tel"
+                      id="contactPhone"
+                      name="phone"
+                      class="form-control"
+                      placeholder="เช่น 0812345678"
+                      maxlength="10"
+                      required
+                    >
+                    <span class="field-error" id="errContactPhone"></span>
+                  </div>
+
+                  <!-- หัวข้อ -->
+                  <div class="form-group">
+                    <label for="contactSubject" class="form-label">หัวข้อ <span class="req">*</span></label>
+                    <select id="contactSubject" name="subject" class="form-control" required>
+                      <option value="">-- เลือกหัวข้อที่ต้องการติดต่อ --</option>
+                      <option value="สอบถามคิวงานคอมมิชชั่น">สอบถามคิวงานคอมมิชชั่น</option>
+                      <option value="ปรึกษาบรีฟปกไลฟ์สตรีม / โมเดล VTuber">ปรึกษาบรีฟปกไลฟ์สตรีม / โมเดล VTuber</option>
+                      <option value="ติดตามสถานะคำสั่งซื้อ">ติดตามสถานะคำสั่งซื้อ</option>
+                      <option value="สอบถามข้อมูล Sweet Moment Café">สอบถามข้อมูล Sweet Moment Café</option>
+                      <option value="ข้อเสนอแนะและอื่นๆ">ข้อเสนอแนะและอื่นๆ</option>
+                    </select>
+                    <span class="field-error" id="errContactSubject"></span>
+                  </div>
+                </div>
+
+                <!-- รายละเอียดข้อความ -->
+                <div class="form-group">
+                  <label for="contactMessage" class="form-label">รายละเอียดข้อความ <span class="req">*</span></label>
+                  <textarea
+                    id="contactMessage"
+                    name="message"
+                    class="form-control"
+                    rows="5"
+                    placeholder="พิมพ์ข้อความ รายละเอียดบรีฟงาน หรือคำถามที่ต้องการสอบถาม..."
+                    required
+                  ></textarea>
+                  <span class="field-error" id="errContactMessage"></span>
+                </div>
+
+                <!-- ปุ่ม Send Message -->
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="sendMessageBtn">
+                  Send Message
+                </button>
+              </form>
+
+              <!-- Simulated Sent History Preview (แสดงรายการที่เคยจำลองส่งใน localStorage) -->
+              <div class="sent-history-box hidden" id="sentHistoryBox">
+                <div class="sent-history-head">
+                  <h4>ประวัติข้อความจำลองที่คุณส่งในเบราว์เซอร์นี้</h4>
+                  <button type="button" class="clear-history-link" id="clearContactHistoryBtn">ล้างประวัติจำลอง</button>
+                </div>
+                <div class="sent-history-list" id="sentHistoryList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. LOCATION SECTION
+         ==================================================================== -->
+    <section class="section location-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Our Location</span>
+          <h2 class="section-title">ที่ตั้งร้าน Sweet Moment Café (ตัวอย่าง)</h2>
+          <p class="section-subtitle">แวะมานั่งพักผ่อนในบรรยากาศ Pastel Pink &amp; Cream หรือปรึกษางานวาดได้ตามพิกัดจำลองด้านล่าง</p>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-address-card">
+            <h3>ที่อยู่ร้าน (ตัวอย่างสำหรับสาธิต)</h3>
+            <p class="address-main">
+              <strong>Sweet Moment Café — สาคู ไม่ใช่ผลไม้</strong><br>
+              เลขที่ 99/9 ซอยพาสเทลเบเกอรี่ ถนนสุขุมวิท<br>
+              อำเภอสัตหีบ จังหวัดชลบุรี 20180 (ที่อยู่ตัวอย่าง)
+            </p>
+            <ul class="location-landmarks">
+              <li><strong>จุดสังเกต:</strong> อาคารคาเฟ่สีชมพูพาสเทลตัดครีม ใกล้สวนสาธารณะริมทะเล</li>
+              <li><strong>ที่จอดรถ:</strong> รองรับรถยนต์และรถจักรยานยนต์หน้าร้านฟรี</li>
+              <li><strong>การเดินทาง:</strong> รถโดยสารประจำทางสายหลัก หรือรถยนต์ส่วนตัว</li>
+            </ul>
+            <a href="products.html" class="btn btn-outline">ชมเมนูงานวาดของร้าน</a>
+          </div>
+
+          <!-- Simulated Map Area -->
+          <div class="location-map-placeholder" role="region" aria-label="พื้นที่แสดงแผนที่ร้านตัวอย่าง">
+            <div class="map-grid-bg">
+              <div class="map-road-h"></div>
+              <div class="map-road-v"></div>
+              <div class="map-pin-card">
+                <span class="map-pin-emoji" aria-hidden="true">📍</span>
+                <strong>Sweet Moment Café</strong>
+                <span>สาคู ไม่ใช่ผลไม้ (Map Preview Demo)</span>
+                <small>พื้นที่สำหรับฝังแผนที่ร้าน (สามารถเชื่อม Google Maps Embed จริงได้ภายหลัง)</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. FAQ (คำถามที่พบบ่อย)
+         ==================================================================== -->
+    <section class="section faq-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Frequently Asked Questions</span>
+          <h2 class="section-title">คำถามที่พบบ่อย (FAQ)</h2>
+          <p class="section-subtitle">รวมคำตอบสำหรับข้อสงสัยยอดฮิตเกี่ยวกับการสั่งจองงานวาดและบริการของร้าน</p>
+        </div>
+
+        <div class="faq-list" id="faqAccordion">
+          <div class="faq-item active">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>1. ระยะเวลาในการทำงานคอมมิชชั่น ปกไลฟ์สตรีม และโมเดลใช้เวลากี่วัน?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                โดยทั่วไปงานจิบิและปกไลฟ์สตรีมใช้เวลาประมาณ 3–7 วันทำการ งานคอมมิชชั่นตัวละครเต็มตัวใช้เวลา 7–14 วันทำการ และโมเดล VTuber แยกเลเยอร์ใช้เวลา 14–30 วันทำการ ทั้งนี้ขึ้นอยู่กับความละเอียดของบรีฟและคิวงานในช่วงนั้นๆ
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>2. สามารถแก้ไขงานได้กี่ครั้งในระหว่างขั้นตอนการวาด?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                ลูกค้าสามารถปรับแก้ไขโครงสร้างและท่าทางในขั้นตอนภาพร่าง (Sketch) ได้ฟรีสูงสุด 3 ครั้ง และปรับแก้โทนสีในขั้นตอนลงสีเบื้องต้นได้ 2 ครั้ง เพื่อให้ได้ผลงานที่ตรงใจที่สุดก่อนตัดเส้นและเก็บรายละเอียดขั้นสุดท้าย
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>3. ลูกค้าจะได้รับไฟล์งานนามสกุลใดบ้าง?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                คุณจะได้รับไฟล์ภาพความละเอียดสูง 300 DPI ทั้งไฟล์ PNG พื้นหลังโปร่งใส (Transparent), ไฟล์ JPG พร้อมพื้นหลัง และสำหรับงานโมเดล VTuber หรือปกไลฟ์สตรีมจะได้รับไฟล์ PSD แยกเลเยอร์พร้อมใช้งานทันที
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>4. ระบบสั่งซื้อและชำระเงินบนเว็บไซต์นี้ตัดเงินจริงหรือไม่?</span>
+              <span class="faq-toggle-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                <strong>ไม่มีการตัดเงินจริงครับ</strong> เว็บไซต์ “สาคู ไม่ใช่ผลไม้” และ “Sweet Moment Café” ชุดนี้พัฒนาขึ้นในรูปแบบ Frontend Demo เพื่อสาธิตการทำงานของระบบตะกร้าสินค้า การชำระเงินจำลอง และการจัดการคำสั่งซื้อผ่าน <code>localStorage</code> เท่านั้น
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       8. FOOTER (รูปแบบเดียวกับหน้าแรก)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand-logo">
+          <img src="img/logo.png" alt="โลโก้ สาคู ไม่ใช่ผลไม้">
+          <div class="brand-text">
+            <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+            <span class="brand-tagline">Art Commission Platform</span>
+          </div>
+        </a>
+        <p class="footer-brand-desc">
+          สตูดิโอรับวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber ในสไตล์ Modern Pastel Bakery Café เสิร์ฟผลงานคุณภาพด้วยความใส่ใจในทุกรายละเอียด
+        </p>
+        <span class="footer-slogan-badge">“ชอบก็จัดประหยัดทำไม”</span>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">เมนูหลัก</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">หน้าแรก (Home)</a></li>
+          <li><a href="products.html">สินค้าและบริการ (Products)</a></li>
+          <li><a href="about.html">เกี่ยวกับเรา (About Us)</a></li>
+          <li><a href="contact.html">ติดต่อเรา (Contact)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">หมวดหมู่งานวาด</h3>
+        <ul class="footer-links">
+          <li><a href="products.html?category=commission">คอมมิชชั่น (5 รายการ)</a></li>
+          <li><a href="products.html?category=stream-cover">ปกไลฟ์สตรีม (1 รายการ)</a></li>
+          <li><a href="products.html?category=chibi">งานจิบิ (1 รายการ)</a></li>
+          <li><a href="products.html?category=model">โมเดล VTuber (1 รายการ)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">ช่องทางติดต่อ</h3>
+        <ul class="footer-contact-list">
+          <li><strong>อีเมล:</strong> hello@sakunotfruit.art</li>
+          <li><strong>เวลาทำการ:</strong> ทุกวัน 10:00 - 21:00 น.</li>
+          <li><strong>Line Official:</strong> @sakunotfruit</li>
+          <li><strong>บัญชีและคำสั่งซื้อ:</strong> <a href="orders.html">ตรวจสอบสถานะงาน</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 สาคู ไม่ใช่ผลไม้ — ชอบก็จัดประหยัดทำไม. สงวนลิขสิทธิ์.</span>
+        <span class="demo-disclaimer">หมายเหตุ: เว็บไซต์นี้เป็น Frontend Demo เท่านั้น ไม่มีการชำระเงินจริง</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

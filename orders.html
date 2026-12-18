@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — สาคู ไม่ใช่ผลไม้ | ชอบก็จัดประหยัดทำไม</title>
+  <meta name="description" content="ตรวจสอบประวัติคำสั่งซื้อและสถานะงานวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/orders.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER & NAVIGATION (รูปแบบเดียวกับหน้าแรก)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="สาคู ไม่ใช่ผลไม้ หน้าแรก">
+        <img src="img/logo.png" alt="โลโก้ร้าน สาคู ไม่ใช่ผลไม้">
+        <div class="brand-text">
+          <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+          <span class="brand-tagline">ชอบก็จัดประหยัดทำไม</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-icon-btn" id="headerSearchToggle" aria-label="ค้นหาสินค้า" title="ค้นหาสินค้า">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="cart.html" class="cart-btn" aria-label="ตะกร้าสินค้า" title="ตะกร้าสินค้า">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <div id="authNavSlot">
+          <a href="login.html" class="btn btn-outline btn-sm">Login / Register</a>
+        </div>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="เปิดเมนูนำทาง">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Header Quick Search Dropdown -->
+    <div class="header-search-bar" id="headerSearchBar">
+      <div class="container">
+        <form class="header-search-form" id="headerSearchForm">
+          <input type="text" class="form-control" id="headerSearchInput" placeholder="ค้นหางานคอมมิชชั่น, ปกไลฟ์สตรีม, งานจิบิ, โมเดล..." aria-label="ค้นหาสินค้าด่วน">
+          <button type="submit" class="btn btn-primary">ค้นหา</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         PAGE BANNER
+         ==================================================================== -->
+    <section class="orders-banner">
+      <div class="container orders-banner-inner">
+        <span class="section-badge">Member Order History</span>
+        <h1 class="orders-banner-title">My Orders</h1>
+        <p class="orders-banner-subtitle">
+          ติดตามสถานะคิวงานวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดลของคุณ — <em>ชอบก็จัดประหยัดทำไม</em>
+        </p>
+        <nav class="breadcrumb" aria-label="เส้นทางหน้าเว็บ">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>My Orders</span>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         1. AUTH PROTECTION GUARD (ป้องกันผู้ใช้ที่ไม่ได้เข้าสู่ระบบ)
+         ==================================================================== -->
+    <section class="section hidden" id="ordersAuthGuard">
+      <div class="container">
+        <div class="guard-card">
+          <div class="guard-icon" aria-hidden="true">🔒</div>
+          <h2 class="guard-title">กรุณาเข้าสู่ระบบเพื่อดูประวัติคำสั่งซื้อ</h2>
+          <p class="guard-desc">
+            หน้านี้สงวนสิทธิ์เฉพาะสมาชิกของร้าน <strong>“สาคู ไม่ใช่ผลไม้”</strong> เท่านั้น เพื่อปกป้องข้อมูลส่วนตัวและรายการสั่งจองงานวาดของคุณ
+          </p>
+          <div class="guard-actions">
+            <a href="login.html?redirect=orders.html" class="btn btn-primary btn-lg">เข้าสู่ระบบ (Login)</a>
+            <a href="register.html" class="btn btn-outline btn-lg">สมัครสมาชิกใหม่ (Register)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. MEMBER ORDERS WORKSPACE (แสดงเมื่อเข้าสู่ระบบแล้ว)
+         ==================================================================== -->
+    <section class="section orders-section hidden" id="ordersWorkspace">
+      <div class="container">
+
+        <!-- ข้อมูลสมาชิกที่เข้าสู่ระบบ -->
+        <div class="member-profile-card">
+          <div class="member-profile-main">
+            <div class="member-avatar" id="memberAvatarInitial">ส</div>
+            <div class="member-details">
+              <span class="member-role-badge">สมาชิกคาเฟ่คนพิเศษ</span>
+              <h2 class="member-name" id="memberDisplayName">ชื่อสมาชิก</h2>
+              <p class="member-meta" id="memberDisplayContact">อีเมล &bull; เบอร์โทรศัพท์</p>
+            </div>
+          </div>
+
+          <div class="member-profile-actions">
+            <div class="member-order-stat">
+              <span class="stat-num" id="memberOrdersCount">0</span>
+              <span class="stat-label">คำสั่งซื้อทั้งหมด</span>
+            </div>
+            <a href="products.html" class="btn btn-primary btn-sm">Continue Shopping</a>
+            <button type="button" class="btn btn-outline btn-sm" id="ordersLogoutBtn">ออกจากระบบ</button>
+          </div>
+        </div>
+
+        <!-- กล่องข้อความเมื่อไม่มีประวัติการสั่งซื้อ -->
+        <div class="empty-orders-card hidden" id="emptyOrdersState">
+          <div class="empty-orders-icon" aria-hidden="true">🧁</div>
+          <h3 class="empty-orders-title">ยังไม่มีประวัติคำสั่งซื้อในบัญชีนี้</h3>
+          <p class="empty-orders-desc">
+            คุณยังไม่เคยทำรายการสั่งจองงานวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ หรือโมเดลกับทางร้าน ลองเลือกชมเมนูงานวาดน่ารักๆ ได้เลย!
+          </p>
+          <a href="products.html" class="btn btn-primary btn-lg">Continue Shopping</a>
+        </div>
+
+        <!-- ตารางแสดงรายการสั่งซื้อ -->
+        <div class="orders-list-panel hidden" id="ordersListPanel">
+          <div class="orders-panel-header">
+            <div>
+              <h3 class="orders-panel-title">รายการคำสั่งซื้อของคุณ (เรียงจากล่าสุด)</h3>
+              <p class="orders-panel-sub">คลิกปุ่ม <strong>View Details</strong> เพื่อดูรายละเอียดสินค้า ที่อยู่จัดส่ง และข้อมูลการชำระเงินจำลอง</p>
+            </div>
+            <a href="products.html" class="btn btn-outline btn-sm">&larr; Continue Shopping</a>
+          </div>
+
+          <div class="orders-table-wrapper">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th scope="col">Order ID</th>
+                  <th scope="col">วันที่สั่งซื้อ</th>
+                  <th scope="col">รายการสินค้า</th>
+                  <th scope="col" class="text-center">จำนวนสินค้า</th>
+                  <th scope="col" class="text-right">ยอดรวม</th>
+                  <th scope="col" class="text-center">สถานะคำสั่งซื้อ</th>
+                  <th scope="col" class="text-center">รายละเอียด</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <!-- Render รายการคำสั่งซื้อจาก js/orders.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       ORDER DETAIL MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop hidden" id="orderDetailModal" role="dialog" aria-modal="true" aria-labelledby="modalOrderTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="section-badge">Order Receipt (Demo)</span>
+          <h2 class="modal-title" id="modalOrderTitle">รายละเอียดคำสั่งซื้อ</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeOrderModalBtn" aria-label="ปิดหน้าต่างรายละเอียด">&times;</button>
+      </div>
+
+      <div class="modal-body" id="modalOrderBody">
+        <!-- Render รายละเอียดคำสั่งซื้อฉบับเต็มจาก js/orders.js -->
+      </div>
+
+      <div class="modal-footer">
+        <a href="products.html" class="btn btn-outline">Continue Shopping</a>
+        <button type="button" class="btn btn-primary" id="footerCloseModalBtn">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FOOTER (รูปแบบเดียวกับหน้าแรก)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand-logo">
+          <img src="img/logo.png" alt="โลโก้ สาคู ไม่ใช่ผลไม้">
+          <div class="brand-text">
+            <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+            <span class="brand-tagline">Art Commission Platform</span>
+          </div>
+        </a>
+        <p class="footer-brand-desc">
+          สตูดิโอรับวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber ในสไตล์ Modern Pastel Bakery Café เสิร์ฟผลงานคุณภาพด้วยความใส่ใจในทุกรายละเอียด
+        </p>
+        <span class="footer-slogan-badge">“ชอบก็จัดประหยัดทำไม”</span>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">เมนูหลัก</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">หน้าแรก (Home)</a></li>
+          <li><a href="products.html">สินค้าและบริการ (Products)</a></li>
+          <li><a href="about.html">เกี่ยวกับเรา (About Us)</a></li>
+          <li><a href="contact.html">ติดต่อเรา (Contact)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">หมวดหมู่งานวาด</h3>
+        <ul class="footer-links">
+          <li><a href="products.html?category=commission">คอมมิชชั่น (5 รายการ)</a></li>
+          <li><a href="products.html?category=stream-cover">ปกไลฟ์สตรีม (1 รายการ)</a></li>
+          <li><a href="products.html?category=chibi">งานจิบิ (1 รายการ)</a></li>
+          <li><a href="products.html?category=model">โมเดล VTuber (1 รายการ)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">ช่องทางติดต่อ</h3>
+        <ul class="footer-contact-list">
+          <li><strong>อีเมล:</strong> hello@sakunotfruit.art</li>
+          <li><strong>เวลาทำการ:</strong> ทุกวัน 10:00 - 21:00 น.</li>
+          <li><strong>Line Official:</strong> @sakunotfruit</li>
+          <li><strong>บัญชีและคำสั่งซื้อ:</strong> <a href="orders.html">ตรวจสอบสถานะงาน</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 สาคู ไม่ใช่ผลไม้ — ชอบก็จัดประหยัดทำไม. สงวนลิขสิทธิ์.</span>
+        <span class="demo-disclaimer">หมายเหตุ: เว็บไซต์นี้เป็น Frontend Demo เท่านั้น ไม่มีการชำระเงินจริง</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายละเอียดสินค้า — สาคู ไม่ใช่ผลไม้ | ชอบก็จัดประหยัดทำไม</title>
+  <meta name="description" content="รายละเอียดบริการรับวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber ร้าน สาคู ไม่ใช่ผลไม้">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/product-detail.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER & NAVIGATION (รูปแบบเดียวกับหน้าแรก)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="สาคู ไม่ใช่ผลไม้ หน้าแรก">
+        <img src="img/logo.png" alt="โลโก้ร้าน สาคู ไม่ใช่ผลไม้">
+        <div class="brand-text">
+          <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+          <span class="brand-tagline">ชอบก็จัดประหยัดทำไม</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link active">Products</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-icon-btn" id="headerSearchToggle" aria-label="ค้นหาสินค้า" title="ค้นหาสินค้า">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="cart.html" class="cart-btn" aria-label="ตะกร้าสินค้า" title="ตะกร้าสินค้า">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <div id="authNavSlot">
+          <a href="auth.html" class="btn btn-outline btn-sm">Login / Register</a>
+        </div>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="เปิดเมนูนำทาง">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Header Quick Search Dropdown -->
+    <div class="header-search-bar" id="headerSearchBar">
+      <div class="container">
+        <form class="header-search-form" id="headerSearchForm">
+          <input type="text" class="form-control" id="headerSearchInput" placeholder="ค้นหางานคอมมิชชั่น, ปกไลฟ์สตรีม, งานจิบิ, โมเดล..." aria-label="ค้นหาสินค้าด่วน">
+          <button type="submit" class="btn btn-primary">ค้นหา</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         BREADCRUMB BAR
+         ==================================================================== -->
+    <section class="breadcrumb-bar">
+      <div class="container">
+        <nav class="breadcrumb-nav" aria-label="เส้นทางหน้าเว็บ">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
+          <a href="products.html">Products</a>
+          <span class="breadcrumb-sep" aria-hidden="true">&gt;</span>
+          <span class="breadcrumb-current" id="breadcrumbProductName">รายละเอียดสินค้า</span>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         NOT FOUND STATE (แสดงเมื่อไม่มีรหัสสินค้าหรือไม่พบสินค้า)
+         ==================================================================== -->
+    <section class="section hidden" id="productNotFoundSection">
+      <div class="container">
+        <div class="not-found-card">
+          <div class="not-found-icon" aria-hidden="true">🍓</div>
+          <h1 class="not-found-title">ไม่พบข้อมูลสินค้าที่ต้องการ</h1>
+          <p class="not-found-desc">
+            ขออภัย ไม่พบรหัสสินค้านี้ในเมนูของร้าน “สาคู ไม่ใช่ผลไม้” หรือลิงก์อาจไม่ถูกต้อง กรุณากลับไปเลือกชมรายการงานวาดทั้งหมดอีกครั้ง
+          </p>
+          <div class="not-found-actions">
+            <a href="products.html" class="btn btn-primary btn-lg">กลับไปหน้ารายการสินค้า (Products)</a>
+            <a href="index.html" class="btn btn-outline btn-lg">กลับหน้าแรก</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PRODUCT DETAIL CONTENT
+         ==================================================================== -->
+    <div id="productDetailWrapper">
+      <!-- 1. Product Information Section -->
+      <section class="section product-info-section">
+        <div class="container">
+          <div class="product-detail-grid">
+            <!-- Gallery Column -->
+            <div class="product-gallery">
+              <div class="main-image-frame">
+                <img id="mainProductImage" src="img/product_01.jpg" alt="ภาพตัวอย่างสินค้า">
+                <span class="detail-badge" id="productDetailBadge">แนะนำ</span>
+              </div>
+              <div class="thumbnail-list" id="productThumbnails" aria-label="เลือกดูภาพตัวอย่างเพิ่มเติม">
+                <!-- Render ภาพขนาดเล็กจาก js/product-detail.js -->
+              </div>
+            </div>
+
+            <!-- Info & Purchase Column -->
+            <div class="product-summary">
+              <div class="product-meta-top">
+                <span class="category-tag" id="productCategoryTag">หมวดหมู่</span>
+                <span class="product-code-label" id="productCodeLabel">รหัส: COM-01</span>
+              </div>
+
+              <h1 class="product-detail-title" id="productDetailTitle">ชื่อสินค้า</h1>
+
+              <div class="product-price-box">
+                <span class="detail-price-current" id="productDetailPrice">฿0</span>
+                <span class="detail-price-old hidden" id="productDetailOldPrice">฿0</span>
+                <span class="detail-save-tag hidden" id="productSaveTag">ประหยัด</span>
+              </div>
+
+              <div class="product-status-row">
+                <span class="status-pill available">
+                  <span class="status-dot"></span>
+                  สถานะ: เปิดรับคิวงานวาด (พร้อมสั่งจอง)
+                </span>
+                <span class="turnaround-pill" id="productTurnaround">ระยะเวลา: 3 - 5 วัน</span>
+              </div>
+
+              <p class="product-short-summary" id="productShortSummary">
+                คำอธิบายสรุปของผลงาน
+              </p>
+
+              <div class="product-specs-mini">
+                <div class="spec-item">
+                  <span class="spec-label">ความละเอียดไฟล์:</span>
+                  <strong id="productResolution">300 DPI</strong>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">รูปแบบการส่งมอบ:</span>
+                  <strong>ไฟล์ดิจิทัลความละเอียดสูง (Google Drive / Email)</strong>
+                </div>
+              </div>
+
+              <!-- Optional Brief Note -->
+              <div class="form-group brief-note-group">
+                <label for="commissionBriefNote" class="form-label">บรีฟเพิ่มเติมเบื้องต้น (ไม่บังคับ)</label>
+                <input
+                  type="text"
+                  id="commissionBriefNote"
+                  class="form-control"
+                  placeholder="เช่น โทนสีที่ชอบ, ท่าโพส หรือระบุรายละเอียดเพิ่มเติมในหน้าชำระเงินได้"
+                >
+              </div>
+
+              <!-- Quantity Selector -->
+              <div class="quantity-control-row">
+                <span class="quantity-label">จำนวนสินค้า:</span>
+                <div class="quantity-stepper" role="group" aria-label="ปรับจำนวนสินค้า">
+                  <button type="button" class="qty-btn" id="qtyDecreaseBtn" aria-label="ลดจำนวนสินค้า">&minus;</button>
+                  <input
+                    type="number"
+                    id="productQtyInput"
+                    class="qty-input"
+                    value="1"
+                    min="1"
+                    max="99"
+                    aria-label="จำนวนสินค้า"
+                  >
+                  <button type="button" class="qty-btn" id="qtyIncreaseBtn" aria-label="เพิ่มจำนวนสินค้า">+</button>
+                </div>
+              </div>
+
+              <!-- Action Buttons: Add to Cart & Buy Now -->
+              <div class="detail-action-buttons">
+                <button type="button" class="btn btn-outline btn-lg" id="addToCartDetailBtn">
+                  Add to Cart
+                </button>
+                <button type="button" class="btn btn-primary btn-lg" id="buyNowDetailBtn">
+                  Buy Now
+                </button>
+              </div>
+
+              <p class="detail-demo-note">
+                * เว็บไซต์นี้เป็นระบบ Frontend Demo สำหรับการนำเสนอผลงานเท่านั้น ไม่มีการชำระเงินจริง
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Product Description Section -->
+      <section class="section product-description-section">
+        <div class="container">
+          <div class="description-card">
+            <div class="description-header">
+              <span class="section-badge">Product Description</span>
+              <h2 class="description-heading">รายละเอียดผลงานและสิ่งที่จะได้รับ</h2>
+            </div>
+
+            <div class="description-grid">
+              <div class="description-main-text">
+                <h3>เกี่ยวกับรายการนี้</h3>
+                <p id="productFullDescription">รายละเอียดสินค้าแบบเต็ม</p>
+
+                <h3>ขั้นตอนการทำงานของร้าน “สาคู ไม่ใช่ผลไม้”</h3>
+                <ol class="workflow-steps">
+                  <li><strong>ส่งบรีฟและสั่งจอง:</strong> เลือกรายการงานวาดและระบุรายละเอียดตัวละครหรือธีมที่ต้องการ</li>
+                  <li><strong>ส่งภาพร่าง (Sketch):</strong> นักวาดส่งภาพร่างให้ตรวจสอบองค์ประกอบและปรับแก้ได้ตามเงื่อนไข</li>
+                  <li><strong>ตัดเส้นและลงสี:</strong> ลงสีสไตล์ Pastel Bakery ละมุนตา พร้อมอัปเดตความคืบหน้า</li>
+                  <li><strong>ส่งมอบไฟล์งาน:</strong> ส่งไฟล์ความละเอียดสูงพร้อมใช้งานทันที</li>
+                </ol>
+              </div>
+
+              <div class="description-includes-box">
+                <h3>สิ่งที่ลูกค้าจะได้รับ</h3>
+                <ul class="includes-list" id="productIncludesList">
+                  <!-- Render รายการสิ่งที่ได้รับจาก js/product-detail.js -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Related Products Section (อย่างน้อย 4 รายการ) -->
+      <section class="section related-products-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge">Related Products</span>
+            <h2 class="section-title">เมนูงานวาดแนะนำอื่นๆ ที่คุณอาจชอบ</h2>
+            <p class="section-subtitle">เลือกชมผลงานคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดลเพิ่มเติมจากทางร้าน</p>
+          </div>
+
+          <div class="related-grid" id="relatedProductsGrid">
+            <!-- Render สินค้าแนะนำอย่างน้อย 4 รายการจาก js/product-detail.js -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER (รูปแบบเดียวกับหน้าแรก)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand-logo">
+          <img src="img/logo.png" alt="โลโก้ สาคู ไม่ใช่ผลไม้">
+          <div class="brand-text">
+            <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+            <span class="brand-tagline">Art Commission Platform</span>
+          </div>
+        </a>
+        <p class="footer-brand-desc">
+          สตูดิโอรับวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber ในสไตล์ Modern Pastel Bakery Café เสิร์ฟผลงานคุณภาพด้วยความใส่ใจในทุกรายละเอียด
+        </p>
+        <span class="footer-slogan-badge">“ชอบก็จัดประหยัดทำไม”</span>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">เมนูหลัก</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">หน้าแรก (Home)</a></li>
+          <li><a href="products.html">สินค้าและบริการ (Products)</a></li>
+          <li><a href="about.html">เกี่ยวกับเรา (About Us)</a></li>
+          <li><a href="contact.html">ติดต่อเรา (Contact)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">หมวดหมู่งานวาด</h3>
+        <ul class="footer-links">
+          <li><a href="products.html?category=commission">คอมมิชชั่น (5 รายการ)</a></li>
+          <li><a href="products.html?category=stream-cover">ปกไลฟ์สตรีม (1 รายการ)</a></li>
+          <li><a href="products.html?category=chibi">งานจิบิ (1 รายการ)</a></li>
+          <li><a href="products.html?category=model">โมเดล VTuber (1 รายการ)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">ช่องทางติดต่อ</h3>
+        <ul class="footer-contact-list">
+          <li><strong>อีเมล:</strong> hello@sakunotfruit.art</li>
+          <li><strong>เวลาทำการ:</strong> ทุกวัน 10:00 - 21:00 น.</li>
+          <li><strong>Line Official:</strong> @sakunotfruit</li>
+          <li><strong>บัญชีและคำสั่งซื้อ:</strong> <a href="orders.html">ตรวจสอบสถานะงาน</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 สาคู ไม่ใช่ผลไม้ — ชอบก็จัดประหยัดทำไม. สงวนลิขสิทธิ์.</span>
+        <span class="demo-disclaimer">หมายเหตุ: เว็บไซต์นี้เป็น Frontend Demo เท่านั้น ไม่มีการชำระเงินจริง</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/product-detail.js"></script>
+</body>
+</html>

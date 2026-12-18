@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สาคู ไม่ใช่ผลไม้ — ชอบก็จัดประหยัดทำไม | Art Commission Studio</title>
+  <meta name="description" content="สตูดิโอรับวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber 2D สไตล์พาสเทลละมุน — สาคู ไม่ใช่ผลไม้">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER & NAVIGATION
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="สาคู ไม่ใช่ผลไม้ หน้าแรก">
+        <img src="img/logo.png" alt="โลโก้ร้าน สาคู ไม่ใช่ผลไม้">
+        <div class="brand-text">
+          <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+          <span class="brand-tagline">ชอบก็จัดประหยัดทำไม</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-icon-btn" id="headerSearchToggle" aria-label="ค้นหาสินค้า" title="ค้นหาสินค้า">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="cart.html" class="cart-btn" aria-label="ตะกร้าสินค้า" title="ตะกร้าสินค้า">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <div id="authNavSlot">
+          <a href="login.html" class="btn btn-outline btn-sm">Login / Register</a>
+        </div>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="เปิดเมนูนำทาง">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Header Quick Search Dropdown -->
+    <div class="header-search-bar" id="headerSearchBar">
+      <div class="container">
+        <form class="header-search-form" id="headerSearchForm">
+          <input type="text" class="form-control" id="headerSearchInput" placeholder="ค้นหางานคอมมิชชั่น, ปกไลฟ์สตรีม, งานจิบิ, โมเดล..." aria-label="ค้นหาสินค้าด่วน">
+          <button type="submit" class="btn btn-primary">ค้นหา</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         1. HERO SECTION
+         ==================================================================== -->
+    <section class="hero-section">
+      <div class="hero-bg-glow glow-1" aria-hidden="true"></div>
+      <div class="hero-bg-glow glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge-pill">
+            <span class="sparkle-icon">✨</span>
+            <span>Pastel Art &amp; Illustration Commission Studio</span>
+          </div>
+
+          <h1 class="hero-title">
+            เติมความละมุน เติมชีวิตชีวา<br>
+            ให้ทุก <span class="text-highlight">คาแรคเตอร์</span> ของคุณ
+          </h1>
+
+          <p class="hero-subtitle">
+            ยินดีต้อนรับสู่ <strong>“สาคู ไม่ใช่ผลไม้”</strong> สตูดิโอรับวาดภาพประกอบสไตล์พาสเทลสุดละมุน ที่พร้อมรังสรรค์ทั้งงานคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber ด้วยความใส่ใจในทุกรายละเอียด — <span class="slogan-inline">“ชอบก็จัดประหยัดทำไม”</span>
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="products.html" class="btn btn-primary btn-lg btn-elevated">
+              <span>Shop Now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="products.html" class="btn btn-outline btn-lg">View Products</a>
+          </div>
+
+          <div class="hero-stats-box">
+            <div class="hero-stat">
+              <strong>4 หมวดหมู่</strong>
+              <span>งานวาดครบวงจร</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <strong>300 DPI - 4K</strong>
+              <span>ไฟล์คมชัดพร้อมใช้งาน</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <strong>รีวิว 4.9/5</strong>
+              <span>จากลูกค้าและครีเอเตอร์</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img src="img/hero_banner.jpg" alt="ตัวอย่างผลงานวาดคอมมิชชั่นและคาแรคเตอร์ ร้าน สาคู ไม่ใช่ผลไม้" class="hero-img">
+
+            <!-- Floating Card บนขวา -->
+            <div class="hero-floating-badge top-right">
+              <span class="floating-emoji">🎨</span>
+              <div>
+                <strong>Custom-Made 100%</strong>
+                <span>วาดใหม่ตามบรีฟทุกชิ้น</span>
+              </div>
+            </div>
+
+            <!-- Floating Card ล่างซ้าย -->
+            <div class="hero-status-pill">
+              <span class="status-dot"></span>
+              <div>
+                <strong>เปิดรับคิวงานวาดรอบใหม่แล้ว!</strong>
+                <span>พร้อมส่งงานไวเริ่มต้น 2 - 5 วัน</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. TRUST & FEATURES BAR
+         ==================================================================== -->
+    <section class="features-strip">
+      <div class="container">
+        <div class="features-strip-grid">
+          <div class="strip-item">
+            <div class="strip-icon">✏️</div>
+            <div>
+              <strong>แก้ภาพร่างฟรี 3 ครั้ง</strong>
+              <span>ปรับท่าทางได้จนกว่าจะถูกใจ</span>
+            </div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-icon">🖼️</div>
+            <div>
+              <strong>ไฟล์คมชัด 300 DPI</strong>
+              <span>ได้ทั้ง PNG พื้นใส และ PSD</span>
+            </div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-icon">⏱️</div>
+            <div>
+              <strong>อัปเดตงานทุกขั้นตอน</strong>
+              <span>ส่งตรงเวลา ไม่ทิ้งงานแน่นอน</span>
+            </div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-icon">💬</div>
+            <div>
+              <strong>ปรึกษาบรีฟเป็นกันเอง</strong>
+              <span>มือใหม่สั่งงานได้สบายใจ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. CATEGORY SECTION (หมวดหมู่งานวาด 4 หมวด)
+         ==================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Art Commission Menu</span>
+          <h2 class="section-title">เลือกหมวดงานวาดตามสไตล์ที่ใช่</h2>
+          <p class="section-subtitle">
+            แบ่งหมวดหมู่งานวาดและดีไซน์ครบทุกความต้องการ เลือกชมผลงานที่ตรงใจคุณได้ทันที
+          </p>
+        </div>
+
+        <div class="category-grid">
+          <a href="products.html?category=commission" class="category-card">
+            <div class="category-thumb">
+              <img src="img/product_01.jpg" alt="หมวดคอมมิชชั่น (Character Commission)">
+              <span class="category-pill-tag">5 รายการ</span>
+            </div>
+            <div class="category-body">
+              <span class="category-sub-label">คอมมิชชั่น</span>
+              <h3>Character Commission</h3>
+              <p>ภาพวาดพอร์ตเทรต ครึ่งตัว เต็มตัว ภาพคู่ และ Character Sheet ลายเส้นพาสเทลละมุนตา</p>
+              <span class="category-link">ดูรายการทั้งหมด <span class="arrow">&rarr;</span></span>
+            </div>
+          </a>
+
+          <a href="products.html?category=stream-cover" class="category-card">
+            <div class="category-thumb">
+              <img src="img/product_06.jpg" alt="หมวดปกไลฟ์สตรีม (Stream Cover)">
+              <span class="category-pill-tag">1 รายการ</span>
+            </div>
+            <div class="category-body">
+              <span class="category-sub-label">ปกไลฟ์สตรีม</span>
+              <h3>Stream Cover</h3>
+              <p>ปกไลฟ์สตรีมความละเอียด 4K พร้อมไฟล์แยกเลเยอร์สำหรับ YouTube และ Twitch</p>
+              <span class="category-link">ดูรายการทั้งหมด <span class="arrow">&rarr;</span></span>
+            </div>
+          </a>
+
+          <a href="products.html?category=chibi" class="category-card">
+            <div class="category-thumb">
+              <img src="img/product_08.jpg" alt="หมวดงานจิบิ (Cute Chibi Art)">
+              <span class="category-pill-tag">1 รายการ</span>
+            </div>
+            <div class="category-body">
+              <span class="category-sub-label">งานจิบิ</span>
+              <h3>Cute Chibi Art</h3>
+              <p>ตัวละครย่อส่วนแก้มป่องสุดคิวท์ เหมาะทำสติ๊กเกอร์ พวงกุญแจ และ Emote ประจำช่อง</p>
+              <span class="category-link">ดูรายการทั้งหมด <span class="arrow">&rarr;</span></span>
+            </div>
+          </a>
+
+          <a href="products.html?category=model" class="category-card">
+            <div class="category-thumb">
+              <img src="img/product_07.jpg" alt="หมวดโมเดล VTuber 2D">
+              <span class="category-pill-tag">1 รายการ</span>
+            </div>
+            <div class="category-body">
+              <span class="category-sub-label">โมเดล</span>
+              <h3>VTuber 2D Model</h3>
+              <p>โมเดล VTuber 2D แยกเลเยอร์ครบทุกชิ้นส่วน พร้อมส่งต่อให้นัก Rig ทันที</p>
+              <span class="category-link">ดูรายการทั้งหมด <span class="arrow">&rarr;</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. FEATURED PRODUCTS (Render จาก js/home.js)
+         ==================================================================== -->
+    <section class="section featured-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Popular Artworks</span>
+          <h2 class="section-title">ผลงานยอดนิยมประจำร้าน</h2>
+          <p class="section-subtitle">
+            แพ็กเกจงานวาดคอมมิชชั่นและดีไซน์ที่ลูกค้าไว้วางใจสั่งจองมากที่สุด
+          </p>
+        </div>
+
+        <div class="products-grid" id="featuredProductsGrid">
+          <!-- Render การ์ดสินค้าแนะนำจาก js/home.js -->
+        </div>
+
+        <div class="section-footer-cta">
+          <a href="products.html" class="btn btn-primary btn-lg btn-elevated">ดูผลงานทั้งหมด (8 รายการ)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. HOW IT WORKS (ขั้นตอนการสั่งจองคิวงาน 4 ขั้นตอน)
+         ==================================================================== -->
+    <section class="section workflow-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Simple Commission Process</span>
+          <h2 class="section-title">ขั้นตอนการสั่งจองคิวงานง่ายๆ ใน 4 สเต็ป</h2>
+          <p class="section-subtitle">โปร่งใส ชัดเจน ติดตามสถานะได้ทุกขั้นตอนตั้งแต่เริ่มบรีฟจนรับไฟล์งาน</p>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="workflow-step-card">
+            <div class="step-badge">STEP 01</div>
+            <div class="step-emoji">🛍️</div>
+            <h3>เลือกแพ็กเกจงานวาด</h3>
+            <p>เลือกหมวดงานที่ต้องการใส่ตะกร้า พร้อมกรอกบรีฟรายละเอียดตัวละครเบื้องต้น</p>
+          </div>
+
+          <div class="workflow-step-card">
+            <div class="step-badge">STEP 02</div>
+            <div class="step-emoji">📝</div>
+            <h3>ยืนยันคำสั่งซื้อ</h3>
+            <p>ตรวจสอบรายการและโค้ดส่วนลด จากนั้นยืนยันคำสั่งซื้อเพื่อจองคิวงานทันที</p>
+          </div>
+
+          <div class="workflow-step-card">
+            <div class="step-badge">STEP 03</div>
+            <div class="step-emoji">🖌️</div>
+            <h3>ตรวจภาพร่างและลงสี</h3>
+            <p>ทีมนักวาดส่งภาพร่างให้ตรวจสอบและปรับแก้ได้ฟรีก่อนตัดเส้นและลงสีจริง</p>
+          </div>
+
+          <div class="workflow-step-card">
+            <div class="step-badge">STEP 04</div>
+            <div class="step-emoji">🎁</div>
+            <h3>รับไฟล์งานความละเอียดสูง</h3>
+            <p>รับลิงก์ดาวน์โหลดไฟล์งานฉบับสมบูรณ์ 300 DPI - 4K พร้อมใช้งานได้ทันที</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. PROMO COUPON BANNER
+         ==================================================================== -->
+    <section class="section promo-section">
+      <div class="container">
+        <div class="promo-banner">
+          <div class="promo-content">
+            <span class="promo-tag">🎁 Special Code for New Queue</span>
+            <h2>จองคิวงานวาดวันนี้ รับส่วนลดพิเศษทันที!</h2>
+            <p>
+              กรอกโค้ดส่วนลดในหน้าตะกร้าสินค้า เพื่อรับส่วนลดสุดคุ้มสำหรับการสั่งจองคิวงานรอบนี้ — <em>ชอบก็จัดประหยัดทำไม</em>
+            </p>
+            <div class="promo-codes-row">
+              <div class="coupon-ticket">
+                <span class="coupon-code">SWEET10</span>
+                <span class="coupon-desc">ลด 10% (ขั้นต่ำ ฿500)</span>
+              </div>
+              <div class="coupon-ticket">
+                <span class="coupon-code">SAKU100</span>
+                <span class="coupon-desc">ลด ฿100 (ขั้นต่ำ ฿700)</span>
+              </div>
+            </div>
+          </div>
+          <div class="promo-cta-col">
+            <a href="products.html" class="btn btn-primary btn-lg btn-elevated">เริ่มเลือกงานวาดเลย &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand-logo">
+          <img src="img/logo.png" alt="โลโก้ สาคู ไม่ใช่ผลไม้">
+          <div class="brand-text">
+            <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+            <span class="brand-tagline">Art Commission Studio</span>
+          </div>
+        </a>
+        <p class="footer-brand-desc">
+          สตูดิโอรับวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber โทนสีพาสเทลอบอุ่น เสิร์ฟผลงานคุณภาพด้วยความใส่ใจในทุกรายละเอียด
+        </p>
+        <span class="footer-slogan-badge">“ชอบก็จัดประหยัดทำไม”</span>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">เมนูหลัก</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">หน้าแรก (Home)</a></li>
+          <li><a href="products.html">สินค้าและบริการ (Products)</a></li>
+          <li><a href="about.html">เกี่ยวกับเรา (About Us)</a></li>
+          <li><a href="contact.html">ติดต่อเรา (Contact)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">หมวดหมู่งานวาด</h3>
+        <ul class="footer-links">
+          <li><a href="products.html?category=commission">คอมมิชชั่น (5 รายการ)</a></li>
+          <li><a href="products.html?category=stream-cover">ปกไลฟ์สตรีม (1 รายการ)</a></li>
+          <li><a href="products.html?category=chibi">งานจิบิ (1 รายการ)</a></li>
+          <li><a href="products.html?category=model">โมเดล VTuber (1 รายการ)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">ช่องทางติดต่อ</h3>
+        <ul class="footer-contact-list">
+          <li><strong>อีเมล:</strong> hello@sakunotfruit.art</li>
+          <li><strong>เวลาทำการ:</strong> ทุกวัน 10:00 - 21:00 น.</li>
+          <li><strong>Line Official:</strong> @sakunotfruit</li>
+          <li><strong>บัญชีและคำสั่งซื้อ:</strong> <a href="orders.html">ตรวจสอบสถานะงาน</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 สาคู ไม่ใช่ผลไม้ — ชอบก็จัดประหยัดทำไม. สงวนลิขสิทธิ์.</span>
+        <span class="demo-disclaimer">หมายเหตุ: เว็บไซต์นี้เป็น Frontend Demo เท่านั้น ไม่มีการชำระเงินจริง</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — สาคู ไม่ใช่ผลไม้ | ชอบก็จัดประหยัดทำไม</title>
+  <meta name="description" content="เรื่องราวความเป็นมา แนวคิด Modern Pastel Bakery Café วิสัยทัศน์ พันธกิจ และจุดเด่นของร้าน สาคู ไม่ใช่ผลไม้">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       1. HEADER & NAVIGATION (รูปแบบเดียวกับหน้าแรก)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="สาคู ไม่ใช่ผลไม้ หน้าแรก">
+        <img src="img/logo.png" alt="โลโก้ร้าน สาคู ไม่ใช่ผลไม้">
+        <div class="brand-text">
+          <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+          <span class="brand-tagline">ชอบก็จัดประหยัดทำไม</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link active">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="products.html" class="header-icon-btn" aria-label="ค้นหาสินค้า" title="ค้นหาสินค้า">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+
+        <a href="cart.html" class="cart-btn" aria-label="ตะกร้าสินค้า" title="ตะกร้าสินค้า">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <div id="authNavSlot">
+          <a href="login.html" class="btn btn-outline btn-sm">Login / Register</a>
+        </div>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="เปิดเมนูนำทาง">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         2. HERO SECTION พร้อมภาพร้าน
+         ==================================================================== -->
+    <section class="about-hero">
+      <div class="container about-hero-grid">
+        <div class="about-hero-content">
+          <span class="section-badge">About Our Café Studio</span>
+          <h1 class="about-hero-title">
+            สาคู ไม่ใช่ผลไม้<br>
+            <span>Sweet Pastel Bakery &amp; Art Café</span>
+          </h1>
+          <p class="about-hero-slogan">“ชอบก็จัดประหยัดทำไม”</p>
+          <p class="about-hero-desc">
+            ยินดีต้อนรับสู่คาเฟ่เบเกอรี่สีพาสเทลแสนอบอุ่น ที่ผสานกลิ่นอายความละมุนของขนมอบสดใหม่เข้ากับสตูดิโอสร้างสรรค์งานศิลปะและคอมมิชชั่น เพื่อเสิร์ฟความสุขที่จับต้องได้ในทุกวันของคุณ
+          </p>
+          <div class="about-hero-actions">
+            <a href="products.html" class="btn btn-primary btn-lg">Explore Our Products</a>
+            <a href="#ourStory" class="btn btn-outline btn-lg">อ่านเรื่องราวของเรา</a>
+          </div>
+        </div>
+
+        <div class="about-hero-visual">
+          <div class="hero-shop-frame">
+            <img
+              src="img/hero_banner.jpg"
+              alt="บรรยากาศหน้าร้าน สาคู ไม่ใช่ผลไม้ สไตล์ Pastel Pink & Cream Bakery Café"
+              class="hero-shop-img"
+            >
+            <div class="hero-floating-tag">
+              <strong>Est. 2026 &bull; Pastel Bakery Café</strong>
+              <span>อบอุ่น ละมุน ใส่ใจทุกรายละเอียด</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. OUR STORY
+         ==================================================================== -->
+    <section class="section" id="ourStory">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Our Story</span>
+          <h2 class="section-title">เรื่องราวของเรา — จากแรงบันดาลใจสู่คาเฟ่แสนอบอุ่น</h2>
+          <p class="section-subtitle">
+            Crafting Sweet Moments &amp; Creative Artistry with Warmth and Passion
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-card">
+            <div class="story-icon" aria-hidden="true">🏡</div>
+            <h3>เรื่องราวความเป็นมาของร้าน (Our Beginning)</h3>
+            <p>
+              <strong>“สาคู ไม่ใช่ผลไม้”</strong> เริ่มต้นจากความหลงใหลในบรรยากาศของร้านเบเกอรี่โฮมเมดเล็กๆ ที่อบอวลด้วยกลิ่นหอมของเนยสด วานิลลา และโทนสีชมพูพาสเทลละมุนตา เราตั้งใจสร้างพื้นที่ที่ผสานความสุขของการพักผ่อนในคาเฟ่เข้ากับงานศิลปะคอมมิชชั่น ภายใต้สโลแกนประจำใจที่ว่า <em>“ชอบก็จัดประหยัดทำไม”</em> เพราะความสุขเล็กๆ ที่เราหลงรักสมควรได้รับสิ่งที่ดีที่สุดเสมอ
+            </p>
+          </article>
+
+          <article class="story-card">
+            <div class="story-icon" aria-hidden="true">🧁</div>
+            <h3>แนวคิดในการทำเบเกอรี่และงานสร้างสรรค์ (Bakery Philosophy)</h3>
+            <p>
+              เรามองว่างานศิลปะและการทำเบเกอรี่มีหัวใจเดียวกัน คือ <strong>“ความประณีตและการชั่งตวงอย่างพิถีพิถัน”</strong> ทุกผลงานเปรียบเสมือนขนมอบสูตรพิเศษที่คัดสรรส่วนผสมชั้นดี ตั้งแต่การร่างโครงสร้างที่ลงตัว การลงสีพาสเทลที่นุ่มนวล ไปจนถึงการตกแต่งรายละเอียดขั้นสุดท้าย เพื่อให้ได้ผลงานที่หวานละมุน กลมกล่อม และมีเอกลักษณ์ไม่ซ้ำใคร
+            </p>
+          </article>
+
+          <article class="story-card">
+            <div class="story-icon" aria-hidden="true">💝</div>
+            <h3>ความตั้งใจในการให้บริการ (Service Dedication)</h3>
+            <p>
+              ลูกค้าทุกท่านคือแขกคนสำคัญของคาเฟ่เรา ไม่ว่าจะเป็นการสั่งจองงานคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ หรือโมเดล VTuber ทีมงานพร้อมรับฟังความต้องการ ให้คำแนะนำอย่างเป็นกันเอง และอัปเดตความคืบหน้าทุกขั้นตอนด้วยความซื่อสัตย์ ตรงต่อเวลา เพื่อให้คุณได้รับประสบการณ์ที่น่าประทับใจตั้งแต่ก้าวแรกที่เข้ามา
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4, 5, 6. OUR MISSION / OUR VISION / OUR VALUES
+         ==================================================================== -->
+    <section class="section mvv-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Purpose &amp; Principles</span>
+          <h2 class="section-title">พันธกิจ วิสัยทัศน์ และค่านิยมหลัก</h2>
+          <p class="section-subtitle">Our Mission, Our Vision &amp; Our Core Values</p>
+        </div>
+
+        <div class="mvv-grid">
+          <!-- 4. Our Mission -->
+          <div class="mvv-card mission">
+            <span class="mvv-label">01 &bull; Our Mission</span>
+            <h3>พันธกิจของเรา</h3>
+            <p>
+              ส่งมอบผลงานสร้างสรรค์และประสบการณ์สไตล์ Pastel Bakery Café ที่มีคุณภาพสูง อบอุ่น เข้าถึงง่าย และตอบโจทย์ตัวตนของลูกค้าแต่ละคนอย่างแท้จริง ด้วยบริการที่เป็นมิตรและโปร่งใสในทุกขั้นตอน
+            </p>
+          </div>
+
+          <!-- 5. Our Vision -->
+          <div class="mvv-card vision">
+            <span class="mvv-label">02 &bull; Our Vision</span>
+            <h3>วิสัยทัศน์ของเรา</h3>
+            <p>
+              มุ่งมั่นเป็นจุดหมายปลายทางอันดับหนึ่งในใจของผู้ที่หลงใหลในงานศิลปะสไตล์ละมุนและบรรยากาศคาเฟ่แสนอบอุ่น ที่สร้างแรงบันดาลใจและรอยยิ้มให้กับผู้คนในทุกวัน
+            </p>
+          </div>
+
+          <!-- 6. Our Values -->
+          <div class="mvv-card values">
+            <span class="mvv-label">03 &bull; Our Values</span>
+            <h3>ค่านิยมหลักของเรา</h3>
+            <ul class="values-list">
+              <li><strong>Warmth &amp; Sincerity:</strong> ดูแลลูกค้าด้วยความจริงใจและอบอุ่นเหมือนคนในครอบครัว</li>
+              <li><strong>Craftsmanship:</strong> ใส่ใจในทุกรายละเอียดเสมือนการอบขนมสูตรพิเศษทีละชิ้น</li>
+              <li><strong>Creativity:</strong> กล้าสร้างสรรค์สิ่งใหม่ที่สดใส มีชีวิตชีวา และมีเอกลักษณ์เฉพาะตัว</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. OUR PRODUCTS (Cakes & Desserts, Bakery, Coffee, Beverages)
+         ==================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Our Menu &amp; Collections</span>
+          <h2 class="section-title">Our Products — เมนูแห่งความสุข 4 หมวดหลัก</h2>
+          <p class="section-subtitle">
+            แรงบันดาลใจจากเมนูคาเฟ่เบเกอรี่ ถ่ายทอดสู่คอลเลกชันงานสร้างสรรค์สุดพิเศษของร้าน
+          </p>
+        </div>
+
+        <div class="products-concept-grid">
+          <div class="concept-card">
+            <div class="concept-thumb">
+              <img src="img/product_01.jpg" alt="Cakes & Desserts — คอมมิชชั่นงานวาดระดับซิกเนเจอร์">
+              <span class="concept-tag">Cakes &amp; Desserts</span>
+            </div>
+            <div class="concept-body">
+              <h3>Cakes &amp; Desserts</h3>
+              <p class="concept-en">Signature Commissions &amp; Full-Color Artworks</p>
+              <p>
+                เปรียบเสมือนเค้กสตรอว์เบอร์รีครีมสดและขนมหวานจานเอกของร้าน เต็มไปด้วยรายละเอียดที่ประณีต สีสันละมุนตา เหมาะสำหรับเป็นของขวัญชิ้นพิเศษหรืองานสำคัญที่ต้องการความโดดเด่น
+              </p>
+            </div>
+          </div>
+
+          <div class="concept-card">
+            <div class="concept-thumb">
+              <img src="img/product_06.jpg" alt="Bakery — ปกไลฟ์สตรีมและงานออกแบบกราฟิก">
+              <span class="concept-tag">Bakery</span>
+            </div>
+            <div class="concept-body">
+              <h3>Bakery</h3>
+              <p class="concept-en">Stream Covers &amp; Freshly Baked Layouts</p>
+              <p>
+                แรงบันดาลใจจากครัวซองต์และขนมอบสดใหม่จากเตาทุกเช้า ถ่ายทอดสู่งานปกไลฟ์สตรีมและแบนเนอร์ที่มีองค์ประกอบลงตัว ดึงดูดสายตา และพร้อมเสิร์ฟให้ช่องของคุณดูน่าติดตาม
+              </p>
+            </div>
+          </div>
+
+          <div class="concept-card">
+            <div class="concept-thumb">
+              <img src="img/product_07.jpg" alt="Coffee — โมเดล VTuber และงานคาแรคเตอร์">
+              <span class="concept-tag">Coffee</span>
+            </div>
+            <div class="concept-body">
+              <h3>Coffee</h3>
+              <p class="concept-en">VTuber Models &amp; Rich Character Craft</p>
+              <p>
+                กลมกล่อม นุ่มลึก และมีพลังดุจกาแฟลาเต้สูตรพิเศษของคาเฟ่ คืองานออกแบบโมเดล VTuber ที่แยกเลเยอร์อย่างละเอียด พร้อมเคลื่อนไหวได้อย่างมีชีวิตชีวาและเปี่ยมเสน่ห์
+              </p>
+            </div>
+          </div>
+
+          <div class="concept-card">
+            <div class="concept-thumb">
+              <img src="img/product_08.jpg" alt="Beverages — งานจิบิสุดน่ารักสดใส">
+              <span class="concept-tag">Beverages</span>
+            </div>
+            <div class="concept-body">
+              <h3>Beverages</h3>
+              <p class="concept-en">Sweet Chibi &amp; Refreshing Mini Art</p>
+              <p>
+                สดชื่น น่ารัก เติมความสดใสได้ทันทีเหมือนเครื่องดื่มพาสเทลแก้วโปรด คืองานวาดสไตล์จิบิตัวจิ๋วสุดคิวท์ เหมาะสำหรับทำสติ๊กเกอร์ อีโมจิ หรือของที่ระลึกน่ารักๆ
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. จุดเด่นของร้าน (4 Pillars)
+         ==================================================================== -->
+    <section class="section highlights-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Why Choose Us</span>
+          <h2 class="section-title">จุดเด่นของร้าน “สาคู ไม่ใช่ผลไม้”</h2>
+          <p class="section-subtitle">4 เอกลักษณ์ที่ทำให้ลูกค้าหลงรักและกลับมาใช้บริการอย่างต่อเนื่อง</p>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="highlight-card">
+            <div class="highlight-num">01</div>
+            <h3>วัตถุดิบคุณภาพ (Premium Ingredients)</h3>
+            <p>
+              คัดสรรเครื่องมือดิจิทัล บรัชเฉพาะทาง และมาตรฐานไฟล์งานความละเอียดสูง เพื่อให้งานทุกชิ้นคมชัด สวยงาม และพร้อมใช้งานจริงในทุกแพลตฟอร์ม
+            </p>
+          </div>
+
+          <div class="highlight-card">
+            <div class="highlight-num">02</div>
+            <h3>ความสดใหม่ (Freshly Crafted)</h3>
+            <p>
+              สร้างสรรค์ผลงานใหม่ตามบรีฟของลูกค้าแบบชิ้นต่อชิ้น ไม่ใช่งานสำเร็จรูปซ้ำซาก พร้อมอัปเดตภาพร่างให้ตรวจสอบความสดใหม่ในทุกขั้นตอน
+            </p>
+          </div>
+
+          <div class="highlight-card">
+            <div class="highlight-num">03</div>
+            <h3>รสชาติที่เป็นเอกลักษณ์ (Signature Taste)</h3>
+            <p>
+              โดดเด่นด้วยลายเส้นพาสเทลที่นุ่มนวล แสงเงาอบอุ่น และคาแรคเตอร์ที่มีชีวิตชีวา เป็นเอกลักษณ์เฉพาะตัวของร้าน “สาคู ไม่ใช่ผลไม้”
+            </p>
+          </div>
+
+          <div class="highlight-card">
+            <div class="highlight-num">04</div>
+            <h3>บรรยากาศอบอุ่น (Cozy Atmosphere)</h3>
+            <p>
+              พูดคุยปรึกษาได้อย่างสบายใจเหมือนนั่งจิบเครื่องดื่มในคาเฟ่ที่คุ้นเคย พร้อมดูแลใส่ใจตั้งแต่ก่อนสั่งจองจนถึงส่งมอบไฟล์งานครบถ้วน
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. ภาพบรรยากาศร้าน & 10. ปุ่ม Explore Our Products
+         ==================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Café Gallery</span>
+          <h2 class="section-title">ภาพบรรยากาศร้านและผลงานสร้างสรรค์</h2>
+          <p class="section-subtitle">สัมผัสความอบอุ่นในโทนสี Pastel Pink &amp; Cream ของสตูดิโอเรา</p>
+        </div>
+
+        <div class="atmosphere-gallery">
+          <figure class="gallery-item large">
+            <img src="img/hero_banner.jpg" alt="มุมต้อนรับและบรรยากาศหลักของร้าน สาคู ไม่ใช่ผลไม้">
+            <figcaption>มุมต้อนรับโทน Pastel Pink &amp; Cream แสนอบอุ่น</figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <img src="img/product_02.jpg" alt="ตัวอย่างบรรยากาศงานวาดคู่รักและคาแรคเตอร์ละมุน">
+            <figcaption>ผลงานสไตล์พาสเทลละมุนตา</figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <img src="img/product_04.jpg" alt="ตัวอย่างการจัดแสงและองค์ประกอบภาพของสตูดิโอ">
+            <figcaption>รายละเอียดแสงและบรรยากาศชวนฝัน</figcaption>
+          </figure>
+        </div>
+
+        <!-- 10. ปุ่ม Explore Our Products -->
+        <div class="explore-cta-banner">
+          <div class="explore-cta-text">
+            <h3>พร้อมเลือกเมนูงานวาดชิ้นโปรดของคุณหรือยัง?</h3>
+            <p>แวะชมเมนูคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber ทั้งหมดของเราได้ทันที — <strong>ชอบก็จัดประหยัดทำไม!</strong></p>
+          </div>
+          <a href="products.html" class="btn btn-primary btn-lg">Explore Our Products</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       11. FOOTER (รูปแบบเดียวกับหน้าแรก)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand-logo">
+          <img src="img/logo.png" alt="โลโก้ สาคู ไม่ใช่ผลไม้">
+          <div class="brand-text">
+            <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+            <span class="brand-tagline">Art Commission Platform</span>
+          </div>
+        </a>
+        <p class="footer-brand-desc">
+          สตูดิโอรับวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber ในสไตล์ Modern Pastel Bakery Café เสิร์ฟผลงานคุณภาพด้วยความใส่ใจในทุกรายละเอียด
+        </p>
+        <span class="footer-slogan-badge">“ชอบก็จัดประหยัดทำไม”</span>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">เมนูหลัก</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">หน้าแรก (Home)</a></li>
+          <li><a href="products.html">สินค้าและบริการ (Products)</a></li>
+          <li><a href="about.html">เกี่ยวกับเรา (About Us)</a></li>
+          <li><a href="contact.html">ติดต่อเรา (Contact)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">หมวดหมู่งานวาด</h3>
+        <ul class="footer-links">
+          <li><a href="products.html?category=commission">คอมมิชชั่น (5 รายการ)</a></li>
+          <li><a href="products.html?category=stream-cover">ปกไลฟ์สตรีม (1 รายการ)</a></li>
+          <li><a href="products.html?category=chibi">งานจิบิ (1 รายการ)</a></li>
+          <li><a href="products.html?category=model">โมเดล VTuber (1 รายการ)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">ช่องทางติดต่อ</h3>
+        <ul class="footer-contact-list">
+          <li><strong>อีเมล:</strong> hello@sakunotfruit.art</li>
+          <li><strong>เวลาทำการ:</strong> ทุกวัน 10:00 - 21:00 น.</li>
+          <li><strong>Line Official:</strong> @sakunotfruit</li>
+          <li><strong>บัญชีและคำสั่งซื้อ:</strong> <a href="orders.html">ตรวจสอบสถานะงาน</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 สาคู ไม่ใช่ผลไม้ — ชอบก็จัดประหยัดทำไม. สงวนลิขสิทธิ์.</span>
+        <span class="demo-disclaimer">หมายเหตุ: เว็บไซต์นี้เป็น Frontend Demo เท่านั้น ไม่มีการชำระเงินจริง</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

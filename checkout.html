@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout &amp; Order Confirmation — สาคู ไม่ใช่ผลไม้ | ชอบก็จัดประหยัดทำไม</title>
+  <meta name="description" content="หน้าชำระเงินและยืนยันคำสั่งซื้อจำลองสำหรับงานวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER & NAVIGATION (รูปแบบเดียวกับหน้าแรก)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="สาคู ไม่ใช่ผลไม้ หน้าแรก">
+        <img src="img/logo.png" alt="โลโก้ร้าน สาคู ไม่ใช่ผลไม้">
+        <div class="brand-text">
+          <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+          <span class="brand-tagline">ชอบก็จัดประหยัดทำไม</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-icon-btn" id="headerSearchToggle" aria-label="ค้นหาสินค้า" title="ค้นหาสินค้า">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="cart.html" class="cart-btn" aria-label="ตะกร้าสินค้า" title="ตะกร้าสินค้า">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <div id="authNavSlot">
+          <a href="auth.html" class="btn btn-outline btn-sm">Login / Register</a>
+        </div>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="เปิดเมนูนำทาง">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Header Quick Search Dropdown -->
+    <div class="header-search-bar" id="headerSearchBar">
+      <div class="container">
+        <form class="header-search-form" id="headerSearchForm">
+          <input type="text" class="form-control" id="headerSearchInput" placeholder="ค้นหางานคอมมิชชั่น, ปกไลฟ์สตรีม, งานจิบิ, โมเดล..." aria-label="ค้นหาสินค้าด่วน">
+          <button type="submit" class="btn btn-primary">ค้นหา</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         PAGE BANNER & CHECKOUT PROGRESS
+         ==================================================================== -->
+    <section class="checkout-banner">
+      <div class="container">
+        <div class="checkout-banner-head">
+          <span class="section-badge">Demo Order &amp; Checkout</span>
+          <h1 class="checkout-banner-title">ชำระเงินและยืนยันคำสั่งซื้อ</h1>
+          <p class="checkout-banner-subtitle">
+            ระบบจำลองการสั่งจองงานวาดและชำระเงินสำหรับ Frontend Demo เท่านั้น (ไม่มีการตัดเงินจริง)
+          </p>
+        </div>
+
+        <!-- Checkout Progress Stepper -->
+        <ol class="checkout-progress" aria-label="ขั้นตอนการสั่งซื้อ">
+          <li class="progress-step completed" id="stepCart">
+            <span class="step-circle">✓</span>
+            <span class="step-label">1. ตะกร้าสินค้า</span>
+          </li>
+          <li class="progress-line active" id="lineOne"></li>
+          <li class="progress-step active" id="stepCheckout">
+            <span class="step-circle">2</span>
+            <span class="step-label">2. กรอกข้อมูล &amp; ชำระเงิน</span>
+          </li>
+          <li class="progress-line" id="lineTwo"></li>
+          <li class="progress-step" id="stepComplete">
+            <span class="step-circle">3</span>
+            <span class="step-label">3. ยืนยันคำสั่งซื้อสำเร็จ</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         EMPTY CART GUARD (แสดงเมื่อเข้าหน้า checkout โดยไม่มีสินค้าในตะกร้า)
+         ==================================================================== -->
+    <section class="section hidden" id="emptyCheckoutGuard">
+      <div class="container">
+        <div class="guard-card">
+          <div class="guard-icon" aria-hidden="true">🧁</div>
+          <h2 class="guard-title">ยังไม่มีสินค้าในตะกร้าสำหรับทำรายการสั่งซื้อ</h2>
+          <p class="guard-desc">
+            กรุณาเลือกงานคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ หรือโมเดลลงในตะกร้าสินค้าก่อนเข้าสู่ขั้นตอนการชำระเงิน
+          </p>
+          <div class="guard-actions">
+            <a href="products.html" class="btn btn-primary btn-lg">เลือกชมเมนูงานวาด (Products)</a>
+            <a href="cart.html" class="btn btn-outline btn-lg">กลับไปหน้าตะกร้าสินค้า</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHECKOUT FORM & SUMMARY WORKSPACE
+         ==================================================================== -->
+    <section class="section checkout-section hidden" id="checkoutWorkspace">
+      <div class="container">
+        <div class="demo-notice-banner" role="note">
+          <strong>ประกาศสำคัญ (Frontend Demo):</strong> หน้านี้เป็นระบบจำลองขั้นตอนการสั่งซื้อและชำระเงินเพื่อแสดงการทำงานของเว็บไซต์เท่านั้น ไม่มีการเชื่อมต่อระบบธนาคารหรือรับชำระเงินจริงใดๆ ทั้งสิ้น
+        </div>
+
+        <form id="checkoutForm" class="checkout-layout" novalidate>
+          <!-- Left Column: Customer Info, Delivery & Payment -->
+          <div class="checkout-form-column">
+
+            <!-- 1. Customer Information -->
+            <div class="checkout-card">
+              <div class="card-step-header">
+                <span class="card-step-num">1</span>
+                <div>
+                  <h2 class="card-step-title">Customer Information</h2>
+                  <p class="card-step-sub">ข้อมูลผู้สั่งจองสำหรับจัดส่งไฟล์งานดิจิทัลและเอกสารที่ระลึก</p>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group full-span">
+                  <label for="customerFullName" class="form-label">ชื่อ-นามสกุล <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="customerFullName"
+                    name="fullName"
+                    class="form-control"
+                    placeholder="เช่น นางสาวสาคู หวานละมุน"
+                    required
+                  >
+                  <span class="field-error" id="errFullName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="customerPhone" class="form-label">เบอร์โทรศัพท์ <span class="req">*</span></label>
+                  <input
+                    type="tel"
+                    id="customerPhone"
+                    name="phone"
+                    class="form-control"
+                    placeholder="เช่น 0812345678"
+                    maxlength="10"
+                    required
+                  >
+                  <span class="field-error" id="errPhone"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="customerEmail" class="form-label">อีเมล (สำหรับรับไฟล์งาน) <span class="req">*</span></label>
+                  <input
+                    type="email"
+                    id="customerEmail"
+                    name="email"
+                    class="form-control"
+                    placeholder="เช่น saku@example.com"
+                    required
+                  >
+                  <span class="field-error" id="errEmail"></span>
+                </div>
+
+                <div class="form-group full-span">
+                  <label for="customerAddress" class="form-label">ที่อยู่จัดส่ง <span class="req">*</span></label>
+                  <textarea
+                    id="customerAddress"
+                    name="address"
+                    class="form-control"
+                    rows="3"
+                    placeholder="บ้านเลขที่ หมู่บ้าน ซอย ถนน แขวง/ตำบล"
+                    required
+                  ></textarea>
+                  <span class="field-error" id="errAddress"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="customerProvince" class="form-label">จังหวัด <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="customerProvince"
+                    name="province"
+                    class="form-control"
+                    placeholder="เช่น กรุงเทพมหานคร / ชลบุรี"
+                    required
+                  >
+                  <span class="field-error" id="errProvince"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="customerDistrict" class="form-label">อำเภอ / เขต <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="customerDistrict"
+                    name="district"
+                    class="form-control"
+                    placeholder="เช่น สัตหีบ / ปทุมวัน"
+                    required
+                  >
+                  <span class="field-error" id="errDistrict"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="customerPostalCode" class="form-label">รหัสไปรษณีย์ <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="customerPostalCode"
+                    name="postalCode"
+                    class="form-control"
+                    placeholder="เช่น 20180"
+                    maxlength="5"
+                    required
+                  >
+                  <span class="field-error" id="errPostalCode"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Delivery Method -->
+            <div class="checkout-card">
+              <div class="card-step-header">
+                <span class="card-step-num">2</span>
+                <div>
+                  <h2 class="card-step-title">Delivery Method</h2>
+                  <p class="card-step-sub">เลือกรูปแบบการจัดส่งไฟล์งานและบัตรขอบคุณจากทางร้าน</p>
+                </div>
+              </div>
+
+              <div class="option-cards-grid">
+                <label class="select-option-card active" for="deliveryStandard">
+                  <input
+                    type="radio"
+                    id="deliveryStandard"
+                    name="deliveryMethod"
+                    value="standard"
+                    checked
+                  >
+                  <div class="option-card-content">
+                    <div class="option-card-top">
+                      <strong>Standard Delivery</strong>
+                      <span class="option-price">ฟรี (฿0)</span>
+                    </div>
+                    <p class="option-desc">
+                      จัดส่งไฟล์งานความละเอียดสูงทางอีเมล / Google Drive ตามระยะเวลาปกติ พร้อมส่งบัตรขอบคุณแบบมาตรฐาน
+                    </p>
+                  </div>
+                </label>
+
+                <label class="select-option-card" for="deliveryExpress">
+                  <input
+                    type="radio"
+                    id="deliveryExpress"
+                    name="deliveryMethod"
+                    value="express"
+                  >
+                  <div class="option-card-content">
+                    <div class="option-card-top">
+                      <strong>Express Delivery</strong>
+                      <span class="option-price">+฿50</span>
+                    </div>
+                    <p class="option-desc">
+                      จัดลำดับคิวเร่งด่วนพิเศษ พร้อมจัดส่งแพ็กเกจการ์ดขอบคุณและสติ๊กเกอร์ที่ระลึกแบบด่วน (1-2 วันทำการ)
+                    </p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- 3. Payment Method (จำลอง) -->
+            <div class="checkout-card">
+              <div class="card-step-header">
+                <span class="card-step-num">3</span>
+                <div>
+                  <h2 class="card-step-title">Payment Method (จำลองเท่านั้น)</h2>
+                  <p class="card-step-sub">เลือกวิธีชำระเงินจำลองสำหรับทดสอบขั้นตอนสั่งซื้อ</p>
+                </div>
+              </div>
+
+              <div class="payment-options-list">
+                <label class="select-option-card active" for="payCod">
+                  <input
+                    type="radio"
+                    id="payCod"
+                    name="paymentMethod"
+                    value="Cash on Delivery"
+                    checked
+                  >
+                  <div class="option-card-content">
+                    <div class="option-card-top">
+                      <strong>Cash on Delivery (ชำระปลายทางจำลอง)</strong>
+                      <span class="demo-tag">Demo</span>
+                    </div>
+                    <p class="option-desc">จำลองการชำระเงินเมื่อได้รับเอกสารใบรับรองผลงาน</p>
+                  </div>
+                </label>
+
+                <label class="select-option-card" for="payBank">
+                  <input
+                    type="radio"
+                    id="payBank"
+                    name="paymentMethod"
+                    value="Bank Transfer (จำลอง)"
+                  >
+                  <div class="option-card-content">
+                    <div class="option-card-top">
+                      <strong>Bank Transfer (จำลอง)</strong>
+                      <span class="demo-tag">Demo</span>
+                    </div>
+                    <p class="option-desc">จำลองการโอนเงินผ่านบัญชีธนาคาร (ไม่ต้องโอนเงินจริง)</p>
+                  </div>
+                </label>
+
+                <label class="select-option-card" for="payQr">
+                  <input
+                    type="radio"
+                    id="payQr"
+                    name="paymentMethod"
+                    value="QR Payment (จำลอง)"
+                  >
+                  <div class="option-card-content">
+                    <div class="option-card-top">
+                      <strong>QR Payment (จำลอง)</strong>
+                      <span class="demo-tag">Demo</span>
+                    </div>
+                    <p class="option-desc">จำลองการชำระเงินผ่านรหัส QR Code ตัวอย่าง (ไม่สามารถสแกนจ่ายจริงได้)</p>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Dynamic Simulated Payment Info Panel -->
+              <div class="payment-sim-box" id="paymentSimBox">
+                <div id="simDetailCod">
+                  <strong>รายละเอียดการชำระเงิน (Cash on Delivery จำลอง):</strong>
+                  <p>ระบบจะบันทึกคำสั่งซื้อเป็นรายการชำระปลายทางจำลอง ไม่มีการเรียกเก็บเงินจริง</p>
+                </div>
+
+                <div id="simDetailBank" class="hidden">
+                  <strong>ข้อมูลบัญชีสำหรับทดสอบระบบ (Bank Transfer จำลอง):</strong>
+                  <p>ธนาคารพาสเทลเบเกอรี่ (จำลอง) &bull; เลขที่บัญชี: <code>000-0-00000-0</code> &bull; ชื่อบัญชี: สาคู ไม่ใช่ผลไม้ (Demo Only — ห้ามโอนเงินจริง)</p>
+                </div>
+
+                <div id="simDetailQr" class="hidden">
+                  <div class="qr-sim-layout">
+                    <div class="qr-placeholder-box" aria-hidden="true">
+                      <span>DEMO QR</span>
+                      <small>ไม่ใช่ QR จริง</small>
+                    </div>
+                    <div>
+                      <strong>QR Payment (จำลองสำหรับการสาธิตเท่านั้น):</strong>
+                      <p>ภาพนี้เป็นสัญลักษณ์ตัวอย่างสำหรับทดสอบหน้าเว็บ ไม่สามารถสแกนเพื่อชำระเงินจริงได้ กดปุ่ม Confirm Order เพื่อจำลองการยืนยันได้ทันที</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Order Summary -->
+          <aside class="checkout-summary-column" aria-label="สรุปรายการสั่งซื้อ">
+            <div class="summary-card">
+              <h2 class="summary-card-title">Order Summary</h2>
+
+              <div class="checkout-items-list" id="checkoutItemsList">
+                <!-- Render รายการสินค้าจาก js/checkout.js -->
+              </div>
+
+              <div class="summary-breakdown">
+                <div class="breakdown-row">
+                  <span>ราคาสินค้า (Subtotal)</span>
+                  <strong id="checkoutSubtotal">฿0</strong>
+                </div>
+
+                <div class="breakdown-row discount">
+                  <span>ส่วนลด (<span id="checkoutCouponLabel">ไม่มี</span>)</span>
+                  <strong id="checkoutDiscount">-฿0</strong>
+                </div>
+
+                <div class="breakdown-row">
+                  <span>ค่าจัดส่ง (<span id="checkoutDeliveryLabel">Standard</span>)</span>
+                  <strong id="checkoutShippingFee">฿0</strong>
+                </div>
+
+                <div class="breakdown-divider"></div>
+
+                <div class="breakdown-row grand-total">
+                  <span>ยอดชำระทั้งหมด</span>
+                  <strong id="checkoutGrandTotal">฿0</strong>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="confirmOrderBtn">
+                Confirm Order
+              </button>
+
+              <a href="cart.html" class="back-to-cart-link">&larr; กลับไปแก้ไขตะกร้าสินค้า</a>
+
+              <p class="checkout-disclaimer">
+                * เมื่อกด Confirm Order ระบบจะจำลองการสร้างคำสั่งซื้อและบันทึกลงในเบราว์เซอร์ของคุณเท่านั้น ไม่มีการชำระเงินจริง
+              </p>
+            </div>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ORDER CONFIRMATION SUCCESS VIEW (แสดงหลังกด Confirm Order สำเร็จ)
+         ==================================================================== -->
+    <section class="section hidden" id="orderSuccessSection">
+      <div class="container">
+        <div class="success-receipt-card">
+          <div class="success-badge-icon" aria-hidden="true">✓</div>
+          <span class="section-badge">Order Confirmed (Demo)</span>
+          <h2 class="success-title">ยืนยันคำสั่งซื้อสำเร็จเรียบร้อยแล้ว!</h2>
+          <p class="success-subtitle">
+            ขอบคุณที่ไว้วางใจร้าน <strong>“สาคู ไม่ใช่ผลไม้”</strong> — <em>ชอบก็จัดประหยัดทำไม</em><br>
+            ระบบได้บันทึกคำสั่งซื้อจำลองของคุณเรียบร้อยแล้ว (ไม่มีการตัดเงินจริง)
+          </p>
+
+          <div class="receipt-meta-grid">
+            <div class="receipt-meta-item">
+              <span>หมายเลขคำสั่งซื้อ (Order ID)</span>
+              <strong id="receiptOrderId">SAKU-000000</strong>
+            </div>
+            <div class="receipt-meta-item">
+              <span>วันที่และเวลาสั่งซื้อ</span>
+              <strong id="receiptOrderDate">-</strong>
+            </div>
+            <div class="receipt-meta-item">
+              <span>วิธีจัดส่ง</span>
+              <strong id="receiptDeliveryMethod">-</strong>
+            </div>
+            <div class="receipt-meta-item">
+              <span>วิธีชำระเงิน (จำลอง)</span>
+              <strong id="receiptPaymentMethod">-</strong>
+            </div>
+          </div>
+
+          <div class="receipt-customer-box">
+            <h3>ข้อมูลผู้สั่งซื้อและที่อยู่จัดส่ง</h3>
+            <p id="receiptCustomerInfo">-</p>
+          </div>
+
+          <div class="receipt-items-box">
+            <h3>สรุปรายการสินค้าที่สั่งจอง</h3>
+            <div id="receiptItemsList" class="receipt-items-list"></div>
+
+            <div class="receipt-totals">
+              <div class="breakdown-row">
+                <span>ราคาสินค้ารวม</span>
+                <strong id="receiptSubtotal">฿0</strong>
+              </div>
+              <div class="breakdown-row discount">
+                <span>ส่วนลด</span>
+                <strong id="receiptDiscount">-฿0</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>ค่าจัดส่ง</span>
+                <strong id="receiptShipping">฿0</strong>
+              </div>
+              <div class="breakdown-divider"></div>
+              <div class="breakdown-row grand-total">
+                <span>ยอดชำระทั้งหมด (จำลอง)</span>
+                <strong id="receiptGrandTotal">฿0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="receipt-actions">
+            <a href="orders.html" class="btn btn-primary btn-lg">View My Orders</a>
+            <a href="products.html" class="btn btn-outline btn-lg">เลือกชมผลงานต่อ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER (รูปแบบเดียวกับหน้าแรก)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand-logo">
+          <img src="img/logo.png" alt="โลโก้ สาคู ไม่ใช่ผลไม้">
+          <div class="brand-text">
+            <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+            <span class="brand-tagline">Art Commission Platform</span>
+          </div>
+        </a>
+        <p class="footer-brand-desc">
+          สตูดิโอรับวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber ในสไตล์ Modern Pastel Bakery Café เสิร์ฟผลงานคุณภาพด้วยความใส่ใจในทุกรายละเอียด
+        </p>
+        <span class="footer-slogan-badge">“ชอบก็จัดประหยัดทำไม”</span>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">เมนูหลัก</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">หน้าแรก (Home)</a></li>
+          <li><a href="products.html">สินค้าและบริการ (Products)</a></li>
+          <li><a href="about.html">เกี่ยวกับเรา (About Us)</a></li>
+          <li><a href="contact.html">ติดต่อเรา (Contact)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">หมวดหมู่งานวาด</h3>
+        <ul class="footer-links">
+          <li><a href="products.html?category=commission">คอมมิชชั่น (5 รายการ)</a></li>
+          <li><a href="products.html?category=stream-cover">ปกไลฟ์สตรีม (1 รายการ)</a></li>
+          <li><a href="products.html?category=chibi">งานจิบิ (1 รายการ)</a></li>
+          <li><a href="products.html?category=model">โมเดล VTuber (1 รายการ)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">ช่องทางติดต่อ</h3>
+        <ul class="footer-contact-list">
+          <li><strong>อีเมล:</strong> hello@sakunotfruit.art</li>
+          <li><strong>เวลาทำการ:</strong> ทุกวัน 10:00 - 21:00 น.</li>
+          <li><strong>Line Official:</strong> @sakunotfruit</li>
+          <li><strong>บัญชีและคำสั่งซื้อ:</strong> <a href="orders.html">ตรวจสอบสถานะงาน</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 สาคู ไม่ใช่ผลไม้ — ชอบก็จัดประหยัดทำไม. สงวนลิขสิทธิ์.</span>
+        <span class="demo-disclaimer">หมายเหตุ: เว็บไซต์นี้เป็น Frontend Demo เท่านั้น ไม่มีการชำระเงินจริง</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

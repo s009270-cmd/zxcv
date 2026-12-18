@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สมัครสมาชิก (Create Your Account) — สาคู ไม่ใช่ผลไม้ | ชอบก็จัดประหยัดทำไม</title>
+  <meta name="description" content="สมัครสมาชิกจำลองร้าน สาคู ไม่ใช่ผลไม้ Art Commission Platform สไตล์ Modern Pastel Bakery Café">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER & NAVIGATION (รูปแบบเดียวกับหน้าแรก)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="สาคู ไม่ใช่ผลไม้ หน้าแรก">
+        <img src="img/logo.png" alt="โลโก้ร้าน สาคู ไม่ใช่ผลไม้">
+        <div class="brand-text">
+          <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+          <span class="brand-tagline">ชอบก็จัดประหยัดทำไม</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-icon-btn" id="headerSearchToggle" aria-label="ค้นหาสินค้า" title="ค้นหาสินค้า">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <a href="cart.html" class="cart-btn" aria-label="ตะกร้าสินค้า" title="ตะกร้าสินค้า">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <div id="authNavSlot">
+          <a href="login.html" class="btn btn-outline btn-sm">Login / Register</a>
+        </div>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="เปิดเมนูนำทาง">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Header Quick Search Dropdown -->
+    <div class="header-search-bar" id="headerSearchBar">
+      <div class="container">
+        <form class="header-search-form" id="headerSearchForm">
+          <input type="text" class="form-control" id="headerSearchInput" placeholder="ค้นหางานคอมมิชชั่น, ปกไลฟ์สตรีม, งานจิบิ, โมเดล..." aria-label="ค้นหาสินค้าด่วน">
+          <button type="submit" class="btn btn-primary">ค้นหา</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         REGISTER SECTION
+         ==================================================================== -->
+    <section class="section auth-section">
+      <div class="container">
+        <div class="auth-card-wrapper">
+
+          <!-- Logged-in Notice (แสดงหากผู้ใช้เข้าสู่ระบบอยู่แล้ว) -->
+          <div class="already-logged-box hidden" id="alreadyLoggedBox">
+            <p id="alreadyLoggedText">คุณเข้าสู่ระบบอยู่แล้ว</p>
+            <div class="already-logged-actions">
+              <a href="index.html" class="btn btn-primary btn-sm">ไปหน้าแรก</a>
+              <button type="button" class="btn btn-outline btn-sm" id="switchAccountLogoutBtn">ออกจากระบบ</button>
+            </div>
+          </div>
+
+          <div class="auth-card">
+            <!-- 1. โลโก้ร้าน -->
+            <div class="auth-brand-header">
+              <a href="index.html" class="auth-logo-link" aria-label="กลับหน้าแรก สาคู ไม่ใช่ผลไม้">
+                <img src="img/logo.png" alt="โลโก้ร้าน สาคู ไม่ใช่ผลไม้" class="auth-logo-img">
+              </a>
+              <span class="section-badge">Join Sweet Café Member</span>
+              <!-- 2. หัวข้อ Create Your Account -->
+              <h1 class="auth-title">Create Your Account</h1>
+              <p class="auth-subtitle">
+                สมัครสมาชิก <strong>“สาคู ไม่ใช่ผลไม้”</strong> เพื่อจองคิวงานวาดคอมมิชชั่น รับโค้ดส่วนลด และติดตามสถานะงานได้สะดวกยิ่งขึ้น
+              </p>
+            </div>
+
+            <!-- Security Disclaimer Banner -->
+            <div class="security-notice-box" role="note">
+              <strong>ข้อควรระวัง:</strong> ระบบสมัครสมาชิกนี้เป็น Frontend Demo เท่านั้น ไม่ควรจัดเก็บรหัสผ่านจริงแบบข้อความธรรมดาใน <code>localStorage</code> โปรดใช้รหัสผ่านสำหรับทดสอบเท่านั้น
+            </div>
+
+            <!-- Register Alert Message Box -->
+            <div class="auth-alert hidden" id="registerAlertBox" role="alert"></div>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form" novalidate>
+              <!-- 3.1 ชื่อ-นามสกุล -->
+              <div class="form-group">
+                <label for="regFullName" class="form-label">ชื่อ-นามสกุล <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="regFullName"
+                  name="fullName"
+                  class="form-control"
+                  placeholder="กรอกชื่อ-นามสกุลของคุณ เช่น นางสาวสาคู หวานละมุน"
+                  autocomplete="name"
+                  required
+                >
+                <span class="field-error" id="errRegFullName"></span>
+              </div>
+
+              <!-- 3.2 Email -->
+              <div class="form-group">
+                <label for="regEmail" class="form-label">Email <span class="req">*</span></label>
+                <input
+                  type="email"
+                  id="regEmail"
+                  name="email"
+                  class="form-control"
+                  placeholder="กรอกอีเมล เช่น member@example.com"
+                  autocomplete="email"
+                  required
+                >
+                <span class="field-error" id="errRegEmail"></span>
+              </div>
+
+              <!-- 3.3 เบอร์โทรศัพท์ -->
+              <div class="form-group">
+                <label for="regPhone" class="form-label">เบอร์โทรศัพท์ <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="regPhone"
+                  name="phone"
+                  class="form-control"
+                  placeholder="กรอกเบอร์โทรศัพท์ 10 หลัก เช่น 0812345678"
+                  maxlength="10"
+                  autocomplete="tel"
+                  required
+                >
+                <span class="field-error" id="errRegPhone"></span>
+              </div>
+
+              <!-- 3.4 Password + ปุ่มแสดงและซ่อน Password -->
+              <div class="form-group">
+                <label for="regPassword" class="form-label">Password <span class="req">*</span></label>
+                <div class="password-input-wrap">
+                  <input
+                    type="password"
+                    id="regPassword"
+                    name="password"
+                    class="form-control password-field"
+                    placeholder="กำหนดรหัสผ่านอย่างน้อย 6 ตัวอักษร"
+                    autocomplete="new-password"
+                    required
+                  >
+                  <button
+                    type="button"
+                    class="toggle-password-btn"
+                    data-target="regPassword"
+                    aria-label="แสดงหรือซ่อนรหัสผ่าน"
+                    title="แสดง/ซ่อนรหัสผ่าน"
+                  >
+                    <svg class="icon-eye-open" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="icon-eye-closed hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+                <span class="field-error" id="errRegPassword"></span>
+              </div>
+
+              <!-- 3.5 Confirm Password + ปุ่มแสดงและซ่อน Password -->
+              <div class="form-group">
+                <label for="regConfirmPassword" class="form-label">Confirm Password <span class="req">*</span></label>
+                <div class="password-input-wrap">
+                  <input
+                    type="password"
+                    id="regConfirmPassword"
+                    name="confirmPassword"
+                    class="form-control password-field"
+                    placeholder="กรอกรหัสผ่านอีกครั้งเพื่อยืนยัน"
+                    autocomplete="new-password"
+                    required
+                  >
+                  <button
+                    type="button"
+                    class="toggle-password-btn"
+                    data-target="regConfirmPassword"
+                    aria-label="แสดงหรือซ่อนรหัสผ่านยืนยัน"
+                    title="แสดง/ซ่อนรหัสผ่าน"
+                  >
+                    <svg class="icon-eye-open" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="icon-eye-closed hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                  </button>
+                </div>
+                <span class="field-error" id="errRegConfirmPassword"></span>
+              </div>
+
+              <!-- 4. Checkbox ยอมรับเงื่อนไขการใช้งาน -->
+              <div class="form-group">
+                <label class="remember-me-label" for="acceptTermsCheckbox">
+                  <input type="checkbox" id="acceptTermsCheckbox" name="acceptTerms" required>
+                  <span>ฉันยอมรับเงื่อนไขการใช้งานและนโยบายระบบจำลองของร้าน “สาคู ไม่ใช่ผลไม้”</span>
+                </label>
+                <span class="field-error" id="errRegTerms"></span>
+              </div>
+
+              <!-- 6. ปุ่ม Create Account -->
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="registerSubmitBtn">
+                Create Account
+              </button>
+            </form>
+
+            <!-- 7. ลิงก์เข้าสู่ระบบไป login.html & 8. ปุ่มกลับหน้าแรก -->
+            <div class="auth-footer-links">
+              <p class="create-account-prompt">
+                มีบัญชีสมาชิกอยู่แล้วใช่ไหม?
+                <a href="login.html" class="create-account-link">เข้าสู่ระบบ (Login)</a>
+              </p>
+
+              <a href="index.html" class="btn btn-outline btn-block back-home-btn">
+                &larr; กลับหน้าแรก (Back to Home)
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER (รูปแบบเดียวกับหน้าแรก)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand-logo">
+          <img src="img/logo.png" alt="โลโก้ สาคู ไม่ใช่ผลไม้">
+          <div class="brand-text">
+            <span class="brand-name">สาคู ไม่ใช่ผลไม้</span>
+            <span class="brand-tagline">Art Commission Platform</span>
+          </div>
+        </a>
+        <p class="footer-brand-desc">
+          สตูดิโอรับวาดคอมมิชชั่น ปกไลฟ์สตรีม งานจิบิ และโมเดล VTuber ในสไตล์ Modern Pastel Bakery Café เสิร์ฟผลงานคุณภาพด้วยความใส่ใจในทุกรายละเอียด
+        </p>
+        <span class="footer-slogan-badge">“ชอบก็จัดประหยัดทำไม”</span>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">เมนูหลัก</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">หน้าแรก (Home)</a></li>
+          <li><a href="products.html">สินค้าและบริการ (Products)</a></li>
+          <li><a href="about.html">เกี่ยวกับเรา (About Us)</a></li>
+          <li><a href="contact.html">ติดต่อเรา (Contact)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">หมวดหมู่งานวาด</h3>
+        <ul class="footer-links">
+          <li><a href="products.html?category=commission">คอมมิชชั่น (5 รายการ)</a></li>
+          <li><a href="products.html?category=stream-cover">ปกไลฟ์สตรีม (1 รายการ)</a></li>
+          <li><a href="products.html?category=chibi">งานจิบิ (1 รายการ)</a></li>
+          <li><a href="products.html?category=model">โมเดล VTuber (1 รายการ)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">ช่องทางติดต่อ</h3>
+        <ul class="footer-contact-list">
+          <li><strong>อีเมล:</strong> hello@sakunotfruit.art</li>
+          <li><strong>เวลาทำการ:</strong> ทุกวัน 10:00 - 21:00 น.</li>
+          <li><strong>Line Official:</strong> @sakunotfruit</li>
+          <li><strong>บัญชีและคำสั่งซื้อ:</strong> <a href="orders.html">ตรวจสอบสถานะงาน</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 สาคู ไม่ใช่ผลไม้ — ชอบก็จัดประหยัดทำไม. สงวนลิขสิทธิ์.</span>
+        <span class="demo-disclaimer">หมายเหตุ: เว็บไซต์นี้เป็น Frontend Demo เท่านั้น ไม่มีการชำระเงินจริง</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
