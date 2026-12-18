@@ -1,0 +1,359 @@
+/* ==========================================================================
+   ร้าน: สาคู ไม่ใช่ผลไม้ | คำขวัญ: ชอบก็จัดประหยัดทำไม
+   ไฟล์: css/auth.css
+   หน้าที่: สไตล์เฉพาะหน้าเข้าสู่ระบบ (login.html) และหน้าสมัครสมาชิก (register.html)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Header Search Icon & Dropdown Bar (สอดคล้องกับหน้าแรก)
+   -------------------------------------------------------------------------- */
+.header-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-light-brown-soft);
+  color: var(--color-dark-brown);
+  transition: all var(--transition-fast);
+}
+
+.header-icon-btn:hover,
+.header-icon-btn.active {
+  background-color: var(--color-pastel-pink);
+  color: var(--color-accent-pink-dark);
+}
+
+.header-search-bar {
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.85rem 0;
+  display: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-search-bar.open {
+  display: block;
+}
+
+.header-search-form {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Auth Page Layout & Card Container
+   -------------------------------------------------------------------------- */
+.auth-section {
+  background: linear-gradient(145deg, var(--color-pastel-pink-light) 0%, var(--color-cream) 55%, var(--color-light-brown-soft) 100%);
+  padding: var(--space-xl) 0 var(--space-2xl);
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  align-items: center;
+}
+
+.auth-card-wrapper {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.already-logged-box {
+  background-color: var(--color-success-bg);
+  border: 1.5px solid rgba(91, 154, 120, 0.45);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.15rem;
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: var(--fs-sm);
+  color: var(--color-dark-brown);
+}
+
+.already-logged-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.auth-card {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-md);
+}
+
+/* --------------------------------------------------------------------------
+   Logo & Heading
+   -------------------------------------------------------------------------- */
+.auth-brand-header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.auth-logo-link {
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+}
+
+.auth-logo-img {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--color-pastel-pink);
+  background-color: var(--color-pastel-pink-light);
+  box-shadow: var(--shadow-sm);
+  margin: 0 auto;
+  transition: transform var(--transition-fast);
+}
+
+.auth-logo-link:hover .auth-logo-img {
+  transform: scale(1.05);
+}
+
+.auth-title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  line-height: 1.25;
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-xs);
+}
+
+.auth-subtitle {
+  font-size: var(--fs-sm);
+  color: var(--color-dark-brown-muted);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   Security Notice & Alert Messages
+   -------------------------------------------------------------------------- */
+.security-notice-box {
+  background-color: var(--color-warning-bg);
+  border: 1px solid rgba(212, 154, 66, 0.4);
+  border-left: 4px solid var(--color-warning);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+  font-size: var(--fs-xs);
+  color: var(--color-dark-brown);
+  line-height: 1.55;
+  margin-bottom: var(--space-md);
+}
+
+.security-notice-box code {
+  background-color: var(--color-white);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.auth-alert {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  margin-bottom: var(--space-md);
+  line-height: 1.5;
+}
+
+.auth-alert.error {
+  background-color: var(--color-danger-bg);
+  border: 1px solid rgba(214, 90, 98, 0.4);
+  color: var(--color-danger);
+}
+
+.auth-alert.success {
+  background-color: var(--color-success-bg);
+  border: 1px solid rgba(91, 154, 120, 0.4);
+  color: var(--color-success);
+}
+
+/* --------------------------------------------------------------------------
+   Form Fields & Password Toggle
+   -------------------------------------------------------------------------- */
+.req {
+  color: var(--color-danger);
+}
+
+.form-control.is-invalid {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+}
+
+.field-error {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--color-danger);
+  margin-top: 0.25rem;
+  min-height: 1rem;
+}
+
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field {
+  padding-right: 2.9rem;
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-dark-brown-muted);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.toggle-password-btn:hover {
+  background-color: var(--color-pastel-pink-light);
+  color: var(--color-accent-pink-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Remember Me & Forgot Password
+   -------------------------------------------------------------------------- */
+.auth-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--space-md);
+  font-size: var(--fs-sm);
+}
+
+.remember-me-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  color: var(--color-dark-brown);
+  user-select: none;
+}
+
+.remember-me-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-accent-pink-dark);
+  cursor: pointer;
+}
+
+.forgot-password-link {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-accent-pink-dark);
+}
+
+.forgot-password-link:hover {
+  text-decoration: underline;
+}
+
+.forgot-demo-box {
+  background-color: var(--color-pastel-pink-light);
+  border: 1px dashed var(--color-accent-pink);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1rem;
+  font-size: var(--fs-xs);
+  color: var(--color-dark-brown);
+  line-height: 1.6;
+  margin-bottom: var(--space-md);
+}
+
+.forgot-demo-box strong {
+  display: block;
+  color: var(--color-accent-pink-dark);
+  margin-bottom: 0.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Demo Account Helper & Bottom Links
+   -------------------------------------------------------------------------- */
+.demo-account-helper {
+  margin-top: var(--space-lg);
+  padding: 0.75rem 0.95rem;
+  background-color: var(--color-cream);
+  border: 1px dashed var(--color-light-brown);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.demo-helper-text {
+  font-size: var(--fs-xs);
+  color: var(--color-dark-brown-muted);
+}
+
+.demo-helper-text span {
+  display: block;
+  font-weight: 600;
+  color: var(--color-dark-brown);
+}
+
+.demo-helper-text code {
+  background-color: var(--color-white);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  color: var(--color-dark-brown);
+}
+
+.auth-footer-links {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px dashed var(--color-border);
+  text-align: center;
+}
+
+.create-account-prompt {
+  font-size: var(--fs-sm);
+  color: var(--color-dark-brown-muted);
+  margin-bottom: var(--space-md);
+}
+
+.create-account-link {
+  font-weight: 700;
+  color: var(--color-accent-pink-dark);
+  margin-left: 0.25rem;
+}
+
+.create-account-link:hover {
+  text-decoration: underline;
+}
+
+.back-home-btn {
+  margin-top: var(--space-xs);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 576px) {
+  .auth-card {
+    padding: var(--space-lg);
+  }
+
+  .demo-account-helper {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}

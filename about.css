@@ -1,0 +1,477 @@
+/* ==========================================================================
+   ร้าน: สาคู ไม่ใช่ผลไม้ | คำขวัญ: ชอบก็จัดประหยัดทำไม
+   ไฟล์: css/about.css
+   หน้าที่: สไตล์เฉพาะหน้าเกี่ยวกับร้าน (about.html) โทน Pastel Pink & Cream
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Header Icon Button (สอดคล้องกับหน้าแรก)
+   -------------------------------------------------------------------------- */
+.header-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-light-brown-soft);
+  color: var(--color-dark-brown);
+  transition: all var(--transition-fast);
+}
+
+.header-icon-btn:hover {
+  background-color: var(--color-pastel-pink);
+  color: var(--color-accent-pink-dark);
+}
+
+/* --------------------------------------------------------------------------
+   2. About Hero Section
+   -------------------------------------------------------------------------- */
+.about-hero {
+  background: linear-gradient(135deg, var(--color-pastel-pink-light) 0%, var(--color-cream) 55%, var(--color-light-brown-soft) 100%);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-2xl) 0;
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.about-hero-title {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  line-height: 1.25;
+  margin-bottom: var(--space-sm);
+}
+
+.about-hero-title span {
+  display: block;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--color-accent-pink-dark);
+  margin-top: 0.25rem;
+}
+
+.about-hero-slogan {
+  display: inline-block;
+  background-color: var(--color-white);
+  border: 1.5px dashed var(--color-accent-pink);
+  color: var(--color-dark-brown);
+  font-weight: 700;
+  font-size: var(--fs-base);
+  padding: 0.35rem 1.1rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: var(--space-md);
+}
+
+.about-hero-desc {
+  font-size: var(--fs-base);
+  color: var(--color-dark-brown-muted);
+  line-height: 1.8;
+  margin-bottom: var(--space-xl);
+}
+
+.about-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.hero-shop-frame {
+  position: relative;
+  background-color: var(--color-white);
+  padding: 0.75rem;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-pastel-pink);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-shop-img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.hero-floating-tag {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  right: 22px;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--color-pastel-pink);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-floating-tag strong {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--color-dark-brown);
+}
+
+.hero-floating-tag span {
+  font-size: var(--fs-xs);
+  color: var(--color-accent-pink-dark);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   3. Our Story
+   -------------------------------------------------------------------------- */
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.story-card {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-pastel-pink);
+}
+
+.story-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--color-pastel-pink-light);
+  border: 1.5px solid var(--color-pastel-pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.story-card h3 {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  margin-bottom: var(--space-sm);
+  line-height: 1.4;
+}
+
+.story-card p {
+  font-size: var(--fs-sm);
+  color: var(--color-dark-brown-muted);
+  line-height: 1.75;
+}
+
+/* --------------------------------------------------------------------------
+   4, 5, 6. Our Mission, Vision & Values
+   -------------------------------------------------------------------------- */
+.mvv-section {
+  background-color: var(--color-pastel-pink-light);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mvv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.mvv-card {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-pastel-pink);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.mvv-label {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--color-accent-pink-dark);
+  background-color: var(--color-pastel-pink-light);
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: var(--space-sm);
+}
+
+.mvv-card h3 {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  margin-bottom: var(--space-sm);
+}
+
+.mvv-card p {
+  font-size: var(--fs-sm);
+  color: var(--color-dark-brown-muted);
+  line-height: 1.75;
+}
+
+.values-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: var(--fs-sm);
+  color: var(--color-dark-brown-muted);
+}
+
+.values-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  line-height: 1.6;
+}
+
+.values-list li::before {
+  content: "♥";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent-pink-dark);
+  font-size: 0.8rem;
+}
+
+.values-list strong {
+  color: var(--color-dark-brown);
+}
+
+/* --------------------------------------------------------------------------
+   7. Our Products (Cakes & Desserts, Bakery, Coffee, Beverages)
+   -------------------------------------------------------------------------- */
+.products-concept-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+
+.concept-card {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.concept-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent-pink);
+}
+
+.concept-thumb {
+  position: relative;
+  height: 190px;
+  background-color: var(--color-pastel-pink-light);
+  overflow: hidden;
+}
+
+.concept-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.concept-card:hover .concept-thumb img {
+  transform: scale(1.04);
+}
+
+.concept-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--color-dark-brown);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-pastel-pink);
+}
+
+.concept-body {
+  padding: var(--space-lg);
+  flex: 1;
+}
+
+.concept-body h3 {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+}
+
+.concept-en {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-accent-pink-dark);
+  margin-bottom: var(--space-sm);
+}
+
+.concept-body p:last-child {
+  font-size: var(--fs-xs);
+  color: var(--color-dark-brown-muted);
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   8. จุดเด่นของร้าน (4 Highlights)
+   -------------------------------------------------------------------------- */
+.highlights-section {
+  background-color: var(--color-light-brown-soft);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+
+.highlight-card {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.highlight-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--color-pastel-pink);
+  color: var(--color-dark-brown);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-md);
+}
+
+.highlight-card h3 {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  margin-bottom: var(--space-xs);
+  line-height: 1.4;
+}
+
+.highlight-card p {
+  font-size: var(--fs-xs);
+  color: var(--color-dark-brown-muted);
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   9. ภาพบรรยากาศร้าน & 10. Explore CTA Banner
+   -------------------------------------------------------------------------- */
+.atmosphere-gallery {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.gallery-item {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.gallery-item figcaption {
+  padding: 0.75rem 1rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-dark-brown);
+  text-align: center;
+  background-color: var(--color-cream);
+}
+
+.explore-cta-banner {
+  background: linear-gradient(135deg, var(--color-pastel-pink) 0%, var(--color-pastel-pink-light) 100%);
+  border: 2px solid var(--color-accent-pink);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.explore-cta-text h3 {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  margin-bottom: 0.25rem;
+}
+
+.explore-cta-text p {
+  font-size: var(--fs-sm);
+  color: var(--color-dark-brown-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .about-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-grid,
+  .mvv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .products-concept-grid,
+  .highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .atmosphere-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .products-concept-grid,
+  .highlights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-shop-img {
+    height: 250px;
+  }
+
+  .explore-cta-banner {
+    padding: var(--space-lg);
+    text-align: center;
+    justify-content: center;
+  }
+}

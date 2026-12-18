@@ -1,0 +1,558 @@
+/* ==========================================================================
+   ร้าน: สาคู ไม่ใช่ผลไม้ | คำขวัญ: ชอบก็จัดประหยัดทำไม
+   ไฟล์: css/cart.css
+   หน้าที่: สไตล์เฉพาะหน้าตะกร้าสินค้า (cart.html) สไตล์ Modern Pastel Bakery Café
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Header Search Icon & Dropdown Bar (สอดคล้องกับหน้าแรก)
+   -------------------------------------------------------------------------- */
+.header-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-light-brown-soft);
+  color: var(--color-dark-brown);
+  transition: all var(--transition-fast);
+}
+
+.header-icon-btn:hover,
+.header-icon-btn.active {
+  background-color: var(--color-pastel-pink);
+  color: var(--color-accent-pink-dark);
+}
+
+.header-search-bar {
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.85rem 0;
+  display: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-search-bar.open {
+  display: block;
+}
+
+.header-search-form {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.cart-btn.active {
+  background-color: var(--color-pastel-pink);
+  box-shadow: 0 0 0 2px var(--color-accent-pink);
+}
+
+/* --------------------------------------------------------------------------
+   Page Banner
+   -------------------------------------------------------------------------- */
+.cart-banner {
+  background: linear-gradient(135deg, var(--color-pastel-pink-light) 0%, var(--color-cream) 60%, var(--color-light-brown-soft) 100%);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-xl) 0;
+  text-align: center;
+}
+
+.cart-banner-inner {
+  max-width: 720px;
+}
+
+.cart-banner-title {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  line-height: 1.25;
+  margin-bottom: var(--space-xs);
+}
+
+.cart-banner-subtitle {
+  font-size: var(--fs-base);
+  color: var(--color-dark-brown-muted);
+  margin-bottom: var(--space-md);
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  color: var(--color-dark-brown-muted);
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+}
+
+.breadcrumb a {
+  font-weight: 600;
+  color: var(--color-accent-pink-dark);
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   Empty Cart State
+   -------------------------------------------------------------------------- */
+.cart-section {
+  padding-top: var(--space-xl);
+}
+
+.empty-cart-card {
+  background-color: var(--color-white);
+  border: 1.5px dashed var(--color-light-brown);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl) var(--space-xl);
+  text-align: center;
+  max-width: 600px;
+  margin: var(--space-lg) auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.empty-cart-icon {
+  font-size: 3.5rem;
+  margin-bottom: var(--space-sm);
+}
+
+.empty-cart-title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  margin-bottom: var(--space-xs);
+}
+
+.empty-cart-desc {
+  font-size: var(--fs-base);
+  color: var(--color-dark-brown-muted);
+  margin-bottom: var(--space-xl);
+}
+
+/* --------------------------------------------------------------------------
+   Active Cart Layout (2 Columns)
+   -------------------------------------------------------------------------- */
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 0.95fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.cart-items-panel {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.panel-title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+}
+
+.clear-cart-link {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-danger);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-danger-bg);
+  transition: opacity var(--transition-fast);
+}
+
+.clear-cart-link:hover {
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   Cart Table
+   -------------------------------------------------------------------------- */
+.cart-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cart-table th {
+  text-align: left;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-dark-brown-muted);
+  padding: 0.75rem 0.65rem;
+  border-bottom: 1.5px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.cart-table th.text-right,
+.cart-table td.text-right {
+  text-align: right;
+}
+
+.cart-table th.text-center,
+.cart-table td.text-center {
+  text-align: center;
+}
+
+.cart-table td {
+  padding: 1rem 0.65rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.cart-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 230px;
+}
+
+.cart-product-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--color-pastel-pink-light);
+  background-color: var(--color-pastel-pink-light);
+  flex-shrink: 0;
+}
+
+.cart-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cart-product-cat {
+  font-size: var(--fs-xs);
+  color: var(--color-accent-pink-dark);
+  font-weight: 600;
+}
+
+.cart-product-name {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-dark-brown);
+  line-height: 1.4;
+}
+
+.cart-product-name:hover {
+  color: var(--color-accent-pink-dark);
+}
+
+.cart-product-note {
+  font-size: var(--fs-xs);
+  color: var(--color-dark-brown-muted);
+  background-color: var(--color-cream);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  margin-top: 0.2rem;
+}
+
+.cart-unit-price {
+  font-size: var(--fs-sm);
+  color: var(--color-dark-brown-muted);
+  white-space: nowrap;
+}
+
+.cart-line-total {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--color-accent-pink-dark);
+  white-space: nowrap;
+}
+
+/* Quantity Stepper inside Table */
+.cart-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-cream);
+  overflow: hidden;
+}
+
+.cart-qty-btn {
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+}
+
+.cart-qty-btn:hover:not(:disabled) {
+  background-color: var(--color-pastel-pink);
+}
+
+.cart-qty-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cart-qty-value {
+  min-width: 34px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+}
+
+/* Remove Item Button */
+.cart-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  color: var(--color-dark-brown-muted);
+  transition: all var(--transition-fast);
+}
+
+.cart-remove-btn:hover {
+  background-color: var(--color-danger-bg);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.cart-bottom-actions {
+  margin-top: var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   Right Column: Coupon & Order Summary
+   -------------------------------------------------------------------------- */
+.cart-summary-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+}
+
+.summary-card {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-card-title {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+  margin-bottom: var(--space-sm);
+}
+
+.coupon-hint {
+  font-size: var(--fs-xs);
+  color: var(--color-dark-brown-muted);
+  margin-bottom: var(--space-md);
+  line-height: 1.55;
+}
+
+.coupon-hint strong {
+  color: var(--color-accent-pink-dark);
+  background-color: var(--color-pastel-pink-light);
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-sm);
+}
+
+.coupon-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.coupon-input {
+  text-transform: uppercase;
+  font-size: var(--fs-sm);
+  background-color: var(--color-cream);
+}
+
+.applied-coupon-box {
+  margin-top: var(--space-md);
+  padding: 0.65rem 0.9rem;
+  background-color: var(--color-success-bg);
+  border: 1px solid rgba(91, 154, 120, 0.35);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.applied-coupon-badge {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--color-success);
+  margin-right: 0.4rem;
+}
+
+.applied-coupon-desc {
+  font-size: var(--fs-xs);
+  color: var(--color-dark-brown);
+}
+
+.remove-coupon-btn {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-danger);
+  text-decoration: underline;
+}
+
+.summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  color: var(--color-dark-brown-muted);
+}
+
+.summary-row strong {
+  color: var(--color-dark-brown);
+  font-weight: 600;
+}
+
+.discount-row strong {
+  color: var(--color-success);
+}
+
+.summary-divider {
+  height: 1px;
+  background-color: var(--color-border);
+  margin: 0.25rem 0;
+}
+
+.grand-total-row {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--color-dark-brown);
+}
+
+.grand-total-row strong {
+  font-size: var(--fs-xl);
+  color: var(--color-accent-pink-dark);
+}
+
+.summary-demo-note {
+  margin-top: var(--space-md);
+  font-size: var(--fs-xs);
+  color: var(--color-dark-brown-muted);
+  text-align: center;
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-summary-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .cart-items-panel,
+  .summary-card {
+    padding: var(--space-md);
+  }
+
+  .cart-table thead {
+    display: none;
+  }
+
+  .cart-table,
+  .cart-table tbody,
+  .cart-table tr,
+  .cart-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .cart-table tr {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .cart-table td {
+    border-bottom: none;
+    padding: 0.4rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cart-table td:first-child {
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 1px dashed var(--color-border);
+  }
+
+  .cart-table td[data-label]::before {
+    content: attr(data-label);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--color-dark-brown-muted);
+  }
+
+  .coupon-form {
+    flex-direction: column;
+  }
+}
